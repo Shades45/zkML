@@ -1,0 +1,58 @@
+{
+  "data/adult/processed/feature_ranges.json": {
+    "bytes": 2681,
+    "sha256": "015ae21f503c0eb72fd14b02bbab1971635bc3bdb836387eb470e124efed7800"
+  },
+  "data/adult/processed/preprocess.json": {
+    "bytes": 4422,
+    "sha256": "24880056414b236b9adf8369fdc3aad5f8fbbcc5f857bb579a3f263175bb3674"
+  },
+  "data/adult/processed/test.npz": {
+    "bytes": 4510805,
+    "sha256": "dcb8c2ea9812506398a1dfc2bb67b61fe190b4cb5afd62bf7949c8614fe07b78"
+  },
+  "data/adult/processed/train.npz": {
+    "bytes": 7216264,
+    "sha256": "1c56a25ebe457dbf7df602ce83c7a41e1fb339db12d17a768de3d4594a9a9f0d"
+  },
+  "data/adult/processed/val.npz": {
+    "bytes": 1805069,
+    "sha256": "25eeeb5343ed0a8dc375310ca65318b968820f4615996f58e44fef1537037a0a"
+  },
+  "data/adult/raw/adult.zip": {
+    "bytes": 620237,
+    "sha256": "7537312dd56c2b98035880805ce99e68183a30ee468aa5329d6df0fbb3cc21bb"
+  },
+  "models/saved/export_logreg.json": {
+    "bytes": 645,
+    "sha256": "c7bb0836407677fe5cb6b1e27377d240bd9220762983d3a5e771e7821ed68c03"
+  },
+  "models/saved/export_mlp.json": {
+    "bytes": 654,
+    "sha256": "fdcbc714414e580b659260c84b88cba0f53f60796ce63dc726c5045b379e3b3a"
+  },
+  "models/saved/logreg.onnx": {
+    "bytes": 2192,
+    "sha256": "a8d3a9d15f932a30b6010b1ead861829d82f4d89845aed5d586d5c9c06e0f907"
+  },
+  "models/saved/logreg.pt": {
+    "bytes": 2077,
+    "sha256": "7000d6ac87470b4412baaaebc227e49b72afddda7524309eef859b5d2ef98fd8"
+  },
+  "models/saved/metrics_logreg.json": {
+    "bytes": 6410,
+    "sha256": "a80aaeaa27b5de79b80459170b8964f5039430ba0d8ed27558cbb0311e97830e"
+  },
+  "models/saved/metrics_mlp.json": {
+    "bytes": 6433,
+    "sha256": "81368b300c50e00d0b27c04e4a9bf37e0a3ab9396a933ecd1169ab9c211130c9"
+  },
+  "models/saved/mlp.onnx": {
+    "bytes": 14786,
+    "sha256": "db61a3f37b406851a3979e1bacead48b88510e0001164e5609363e78b114726f"
+  },
+  "models/saved/mlp.pt": {
+    "bytes": 10725,
+    "sha256": "895251dd8d2c8219939b05f56997a16373ccea288d96db5ac69375126a28782a"
+  }
+}

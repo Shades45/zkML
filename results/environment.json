@@ -1,6 +1,6 @@
 {
-  "timestamp_utc": "2026-10-27T03:09:59+00:00",
-  "note": "phase 0: ml env",
+  "timestamp_utc": "2026-10-27T07:33:56+00:00",
+  "note": "train-20261027T073356Z",
   "os": {
     "kernel": "7.0.0-38-generic",
     "machine": "x86_64",
@@ -10,12 +10,12 @@
   "cpu": {
     "model": "Intel(R) Core(TM) i7-14650HX",
     "threads": 24,
-    "mean_cur_mhz": 1113.6,
-    "package_temp_c": 44.0
+    "mean_cur_mhz": 878.6,
+    "package_temp_c": 40.0
   },
   "memory": {
     "MemTotal_mb": 31204,
-    "MemAvailable_mb": 24388,
+    "MemAvailable_mb": 25516,
     "SwapTotal_mb": 8192,
     "SwapFree_mb": 8192
   },
@@ -83,7 +83,9 @@
       "nvidia-nvshmem-cu13": "3.4.5",
       "nvidia-nvtx": "13.2.86",
       "onnx": "1.23.2",
+      "onnx-ir": "1.1.0",
       "onnxruntime": "1.31.1",
+      "onnxscript": "0.7.2",
       "packaging": "26.3",
       "pandas": "3.1.0",
       "pillow": "12.3.0",
@@ -94,6 +96,7 @@
       "pyparsing": "3.3.3",
       "pytest": "9.1.1",
       "python-dateutil": "3.0.0",
+      "PyYAML": "6.0.3",
       "scikit-learn": "1.9.1",
       "scipy": "1.18.1",
       "setuptools": "78.1.0",
@@ -109,7 +112,7 @@
   },
   "frameworks": {},
   "git": {
-    "commit": "1d4e5a5ce529d00299cf4ace6a390acc88b8354b",
-    "dirty": false
+    "commit": "737ce5268f64dc987b5fb5fb2b6ba9abcebfdc96",
+    "dirty": true
   }
 }
