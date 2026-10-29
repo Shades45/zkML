@@ -1,0 +1,35 @@
+# Phase 3: the same logistic regression under different EZKL visibility settings.
+# Visibility values are exactly those documented for ezkl 23.0.5 PyRunArgs:
+#   public, private, fixed, hashed/public, hashed/private, polycommit
+phase1_config: configs/phase1.yaml
+framework: ezkl
+model_name: logreg
+model_onnx: models/saved/logreg.onnx
+dataset: adult
+artifacts_dir: artifacts/ezkl             # git-ignored
+
+calibration:
+  source_split: val
+  rows: 100
+  target: resources
+  scales: [13]                            # same quantization scale as the Phase 2 baseline, so modes are comparable
+
+srs_mode: download                        # download | insecure_local (TESTS ONLY)
+memory:
+  mem_gb: 20
+  enforce_limit: true
+
+runs:
+  proofs_per_mode: 5                      # the same test rows are used in every mode (paired comparison)
+  fidelity_rows: 1000                     # witness-only quantized-vs-FP32 check on the first N test rows
+  seed: 20261027
+
+modes:
+  - {name: baseline_public,             input: public,         output: public,         params: fixed}
+  - {name: private_input,               input: private,        output: public,         params: fixed}
+  - {name: hashed_input,                input: hashed/public,  output: public,         params: fixed}
+  - {name: private_weights,             input: public,         output: public,         params: private}
+  - {name: hashed_weights,              input: public,         output: public,         params: hashed/public}
+  - {name: private_input_hashed_weights, input: private,       output: public,         params: hashed/public}
+  - {name: polycommit_weights,          input: public,         output: public,         params: polycommit}
+  - {name: hashed_output_private_input, input: private,        output: hashed/public,  params: hashed/public}

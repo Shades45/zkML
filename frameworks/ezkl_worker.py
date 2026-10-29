@@ -67,7 +67,22 @@ def _require(cond: Any, what: str) -> None:
 
 
 def _rescaled(pretty: dict[str, Any], key: str) -> list[list[float]]:
-    return [[float(v) for v in row] for row in pretty[key]]
+    """Rescaled values for key; an empty list when the field is absent (for example a private input)."""
+    rows = pretty.get(key)
+    if not rows:
+        return []
+    return [[float(v) for v in row] for row in rows]
+
+
+def _count(value: Any) -> int:
+    """Number of values in a nested list/dict structure (None counts as 0)."""
+    if value is None:
+        return 0
+    if isinstance(value, dict):
+        return sum(_count(v) for v in value.values())
+    if isinstance(value, (list, tuple)):
+        return sum(_count(v) for v in value)
+    return 1
 
 
 def step_setup(a: dict[str, Any]) -> dict[str, Any]:
@@ -84,8 +99,12 @@ def step_setup(a: dict[str, Any]) -> dict[str, Any]:
 
     T: dict[str, float] = {}
     _require(_timed("gen_settings", T, ezkl.gen_settings, a["model"], str(p["settings"]), py_run_args=ra), "gen_settings")
+    calib_kwargs: dict[str, Any] = {}
+    if a.get("calibration_scales"):
+        calib_kwargs["scales"] = list(a["calibration_scales"])   # documented option: scales to try
     _require(_timed("calibrate_settings", T, ezkl.calibrate_settings,
-                    a["calibration_data"], a["model"], str(p["settings"]), a["calibration_target"]), "calibrate_settings")
+                    a["calibration_data"], a["model"], str(p["settings"]), a["calibration_target"], **calib_kwargs),
+             "calibrate_settings")
     _require(_timed("compile_circuit", T, ezkl.compile_circuit, a["model"], str(p["compiled"]), str(p["settings"])), "compile_circuit")
 
     run_args = json.loads(p["settings"].read_text())["run_args"]
@@ -132,6 +151,7 @@ def step_prove(a: dict[str, Any]) -> dict[str, Any]:
         "proof_path": a["proof_path"],
         "proof_bytes": Path(a["proof_path"]).stat().st_size,
         "rescaled_outputs": _rescaled(witness["pretty_elements"], "rescaled_outputs"),
+        "witness_summary": {k: _count(v) for k, v in witness["pretty_elements"].items()},
     }
 
 
@@ -150,10 +170,13 @@ def step_verify(a: dict[str, Any]) -> dict[str, Any]:
                            "core_seconds": sum(T.values())}
     try:
         proof = json.loads(Path(a["proof_path"]).read_text())
-        out["public_rescaled_inputs"] = _rescaled(proof["pretty_public_inputs"], "rescaled_inputs")
-        out["public_rescaled_outputs"] = _rescaled(proof["pretty_public_inputs"], "rescaled_outputs")
-    except (OSError, KeyError, ValueError):
-        pass
+        pub = proof["pretty_public_inputs"]
+        out["public_rescaled_inputs"] = _rescaled(pub, "rescaled_inputs")
+        out["public_rescaled_outputs"] = _rescaled(pub, "rescaled_outputs")
+        out["public_summary"] = {k: _count(v) for k, v in pub.items()}      # what the verifier can read
+        out["instance_count"] = _count(proof.get("instances"))
+    except Exception as exc:  # reading extras must never turn a verification result into a crash
+        out["public_summary_error"] = repr(exc)
     return out
 
 

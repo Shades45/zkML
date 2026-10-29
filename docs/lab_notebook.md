@@ -21,3 +21,9 @@
 - 21/21 proofs valid. Prove median 0.915 s, verify median 18.7 ms, proof ~23.7 KB, peak RSS ~283 MB, pk 138 MB, vk 66.8 KB
 - Fidelity over 16,281 test rows: max |logit err| 5.25e-4, mean 1.21e-4, decision agreement 100%
 - Bug found and fixed: get_srs is async in 23.0.5 (needs a running event loop); earlier sandbox tests had used a local SRS and missed it
+
+## 2026-10-29: Phase 3 (visibility modes, ezkl 23.0.5, logistic regression, scale 13)
+- 8 modes, 5 proofs each, same 5 test rows: 40/40 valid. Max logit error 3.78e-4 (3.80e-4 hashed output) on 1,000 rows, 100% decision agreement
+- Public/private/fixed/polycommit: 282 rows. Hashing adds ~35 rows per hashed value (1,565 for 45 inputs, 1,606 for 46 weights, +43 for 1 output)
+- Hashed modes vs baseline: prove 0.89 s -> ~1.45 s, verify 18.5 -> ~25 ms, pk 138 -> 329 MB, peak RSS ~280 -> ~650-720 MB
+- polycommit: +7 MB pk, +0.8 KB proof; how a verifier checks the commitment is UNVERIFIED

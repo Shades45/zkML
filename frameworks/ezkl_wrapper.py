@@ -69,6 +69,7 @@ class EzklFramework(ZkmlFramework):
             "out_dir": str(out_dir),
             "calibration_data": str(config["calibration_data"]),
             "calibration_target": config["calibration_target"],
+            "calibration_scales": config.get("calibration_scales"),
             "run_args": config["run_args"],
             "srs_mode": config["srs_mode"],
         }, tag="main")
@@ -130,7 +131,8 @@ class EzklFramework(ZkmlFramework):
             inp.write_text(json.dumps({"input_data": [X[i].astype(float).tolist()]}))
             ezkl.gen_witness(str(inp), str(P["compiled"]), str(wit), str(P["vk"]), str(P["srs"]))
             w = json.loads(wit.read_text())
-            out[i] = float(w["pretty_elements"]["rescaled_outputs"][0][0])
+            rescaled = w["pretty_elements"].get("rescaled_outputs")
+            out[i] = float(rescaled[0][0]) if rescaled else float("nan")
             if progress_every and (i + 1) % progress_every == 0:
                 print(f"  fidelity: {i + 1}/{len(X)} rows ({time.perf_counter() - t0:.0f}s)", flush=True)
         return out

@@ -1,6 +1,6 @@
 {
-  "timestamp_utc": "2026-10-28T23:26:17+00:00",
-  "note": "phase2_ezkl-20261028T232617Z",
+  "timestamp_utc": "2026-10-29T10:48:35+00:00",
+  "note": "phase3_visibility-20261029T104835Z",
   "os": {
     "kernel": "7.0.0-38-generic",
     "machine": "x86_64",
@@ -10,12 +10,12 @@
   "cpu": {
     "model": "Intel(R) Core(TM) i7-14650HX",
     "threads": 24,
-    "mean_cur_mhz": 1139.8,
-    "package_temp_c": 56.0
+    "mean_cur_mhz": 2709.3,
+    "package_temp_c": 54.0
   },
   "memory": {
     "MemTotal_mb": 31204,
-    "MemAvailable_mb": 21817,
+    "MemAvailable_mb": 24260,
     "SwapTotal_mb": 8192,
     "SwapFree_mb": 8192
   },
@@ -64,7 +64,7 @@
   },
   "frameworks": {},
   "git": {
-    "commit": "3e14114bfc79b99359cdaf9044c5fff6bd97c016",
+    "commit": "89e9a1ef34d619c41e1ee2e17e59303085860d9a",
     "dirty": true
   }
 }
