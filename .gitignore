@@ -1,0 +1,31 @@
+
+# >>> zkml harness ignore rules >>>
+# Secrets and cryptographic material: never commit.
+# NOTE: these extensions are common guesses; confirm the real file names in each framework's docs.
+*.pk
+*.vk
+*.srs
+*.pem
+*.key
+.env
+
+# Framework outputs, datasets and large artifacts (log SHA-256 hashes instead)
+artifacts/
+data/
+datasets/
+
+# Python and virtual environments
+.venv/
+.venv-*/
+venvs/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Rust build output
+target/
+
+# Logs
+*.log
+# <<< zkml harness ignore rules <<<

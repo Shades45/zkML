@@ -1,0 +1,33 @@
+# Phase 1 configuration. All Phase 1 scripts read this file; change values here, not in code.
+seed: 20261027
+
+data:
+  # Official UCI "Adult" (Census Income) download. License: CC BY 4.0.
+  # Becker, B. & Kohavi, R. (1996). Adult [Dataset]. UCI Machine Learning Repository.
+  # https://doi.org/10.24432/C5XW20
+  source_url: https://archive.ics.uci.edu/static/public/2/adult.zip
+  raw_dir: data/adult/raw
+  processed_dir: data/adult/processed
+  sha256_file: configs/adult_sha256.json   # hashes recorded on first download, verified afterwards
+  max_download_mb: 50
+  val_fraction: 0.2                        # validation share of the official training file (stratified by label)
+  numeric: [age, education-num, capital-gain, capital-loss, hours-per-week]
+  categorical: [workclass, marital-status, occupation, relationship, native_group]
+  # fnlwgt (census sampling weight) and education (duplicate of education-num) are not used.
+  # sex and race are NEVER model inputs; they are kept only for group metrics.
+  sensitive: [sex, race]
+
+train:
+  torch_threads: 1          # one thread keeps CPU results reproducible
+  batch_size: 256
+  max_epochs: 100
+  patience: 10              # stop after this many epochs without validation-loss improvement
+  threshold_logit: 0.0      # predict positive when logit > 0 (probability > 0.5)
+  models:
+    logreg: {hidden: [],       lr: 0.01}
+    mlp:    {hidden: [32, 16], lr: 0.001}
+
+export:
+  out_dir: models/saved
+  opset: 18                 # explicit for reproducibility; revisit against each zkML framework's docs in Phase 2
+  atol: 1.0e-4              # max allowed |ONNX logit - PyTorch logit|

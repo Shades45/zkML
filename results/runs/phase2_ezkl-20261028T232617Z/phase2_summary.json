@@ -1,0 +1,34 @@
+{
+  "run_id": "phase2_ezkl-20261028T232617Z",
+  "ezkl_version": "23.0.5",
+  "srs_mode": "download",
+  "proofs": 21,
+  "valid_proofs": 21,
+  "visibility_mode": "in:Public/out:Public/params:Fixed",
+  "scale": "input_scale=13;param_scale=13",
+  "full_test_fidelity": {
+    "max_abs": 0.000525355339050293,
+    "mean_abs": 0.0001206796765730163,
+    "top1": 1.0
+  },
+  "prove_time": {
+    "median": 0.9153,
+    "min": 0.8143,
+    "max": 0.9635
+  },
+  "verify_time": {
+    "median": 0.0187,
+    "min": 0.0162,
+    "max": 0.0275
+  },
+  "peak_rss_mb": {
+    "median": 282.6,
+    "min": 271.5,
+    "max": 303.2
+  },
+  "proof_size_bytes": {
+    "median": 23743.0,
+    "min": 23687.0,
+    "max": 23780.0
+  }
+}

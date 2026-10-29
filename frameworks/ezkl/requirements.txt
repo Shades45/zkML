@@ -1,0 +1,4 @@
+# Hash-pinned EZKL (Python bindings). The SHA-256 is the manylinux x86_64 wheel listed on the PyPI
+# release page for ezkl 23.0.5 (released Feb 20, 2026, 14.2 MB, published from GitHub Actions with provenance).
+ezkl==23.0.5 \
+    --hash=sha256:1c7f59745fcdd2270be7eabe9d11e6821253275eb6a23709ba19b30d28815b3e

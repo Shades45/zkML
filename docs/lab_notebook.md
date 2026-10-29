@@ -1,0 +1,29 @@
+# Lab notebook
+
+## 2026-10-27: Phase 0
+- Ubuntu 26.04.1 LTS, kernel 7.0.0-38, i7-14650HX, RTX 5070 Laptop (8 GB), driver 595.99.02
+- Installed: rustup 1.29.2, rustc 1.99.1, cargo 1.99.1, uv 0.13.5, Python 3.12.15 (uv-managed)
+- Power state at start: governor powersave (intel_pstate active), turbo enabled, platform profile balanced
+- System Python is 3.14.4; not used for experiments
+
+## 2026-10-27: Phase 0 verification
+- ML env (.venv-ml, Python 3.12): torch 2.14.1+cu132, built for CUDA 13.2; GPU capability (12, 0), sm_120 in arch list; 2048x2048 matmul OK
+- Memory guard self-test: PASS (limit-enforced kill rc=-9 at ~445 MB under a 0.5 GB limit, no swap growth); pytest 5 passed
+
+## 2026-10-27: Phase 1
+- Adult (UCI, CC BY 4.0): 26,048 train / 6,513 val / 16,281 test, 45 features, sex and race excluded from inputs
+- logreg: 46 params, test acc 0.8526, TPR 0.601, FPR 0.070; MLP (32,16): 2,017 params, test acc 0.8579, TPR 0.606, FPR 0.064
+- Sex demographic-parity difference ~0.17 (both); race groups "Other" (n=135) and "Amer-Indian-Eskimo" (n=159) too small for reliable gaps
+- ONNX (opset 18, batch 1): max |logit diff| 7.6e-06 (logreg), 1.9e-06 (mlp); 0 decision mismatches on 16,281 rows
+
+## 2026-10-28: Phase 2 (EZKL 23.0.5 baseline, logistic regression)
+- Visibility: input public, output public, params fixed (EZKL defaults); calibrated scale 13/13; SRS downloaded from kzg.ezkl.xyz (4,194,564 B)
+- 21/21 proofs valid. Prove median 0.915 s, verify median 18.7 ms, proof ~23.7 KB, peak RSS ~283 MB, pk 138 MB, vk 66.8 KB
+- Fidelity over 16,281 test rows: max |logit err| 5.25e-4, mean 1.21e-4, decision agreement 100%
+- Bug found and fixed: get_srs is async in 23.0.5 (needs a running event loop); earlier sandbox tests had used a local SRS and missed it
+
+## 2026-10-29: Phase 3 (visibility modes, ezkl 23.0.5, logistic regression, scale 13)
+- 8 modes, 5 proofs each, same 5 test rows: 40/40 valid. Max logit error 3.78e-4 (3.80e-4 hashed output) on 1,000 rows, 100% decision agreement
+- Public/private/fixed/polycommit: 282 rows. Hashing adds ~35 rows per hashed value (1,565 for 45 inputs, 1,606 for 46 weights, +43 for 1 output)
+- Hashed modes vs baseline: prove 0.89 s -> ~1.45 s, verify 18.5 -> ~25 ms, pk 138 -> 329 MB, peak RSS ~280 -> ~650-720 MB
+- polycommit: +7 MB pk, +0.8 KB proof; how a verifier checks the commitment is UNVERIFIED

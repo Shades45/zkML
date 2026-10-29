@@ -1,0 +1,35 @@
+{
+  "model": "mlp",
+  "run_id": "export_onnx-20261027T072748Z",
+  "onnx_file": "models/saved/mlp.onnx",
+  "sha256": "db61a3f37b406851a3979e1bacead48b88510e0001164e5609363e78b114726f",
+  "bytes": 14786,
+  "opset": {
+    "ai.onnx": 18
+  },
+  "operators": [
+    "Gemm",
+    "Relu"
+  ],
+  "input_shape": [
+    1,
+    45
+  ],
+  "output_shape": [
+    1,
+    1
+  ],
+  "comparison": {
+    "n": 16281,
+    "max_abs_diff": 1.9073486328125e-06,
+    "mean_abs_diff": 1.5209228126197736e-07,
+    "decision_mismatches": 0,
+    "atol": 0.0001,
+    "passed": true
+  },
+  "versions": {
+    "torch": "2.14.1+cu132",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.31.1"
+  }
+}
