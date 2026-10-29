@@ -1,0 +1,34 @@
+# Phase 2: EZKL end to end on the logistic regression model. Change values here, not in code.
+phase1_config: configs/phase1.yaml
+framework: ezkl
+model_name: logreg
+model_onnx: models/saved/logreg.onnx
+dataset: adult
+artifacts_dir: artifacts/ezkl          # git-ignored: keys, SRS, proofs, witnesses
+
+# Baseline = the defaults shown by PyRunArgs in ezkl 23.0.5 (input public, output public, params fixed).
+# null means "do not set": the value comes from calibration (scales) or the EZKL default.
+run_args:
+  input_visibility: public
+  output_visibility: public
+  param_visibility: fixed
+  input_scale: null
+  param_scale: null
+  logrows: null
+
+calibration:
+  source_split: val                    # calibrate on validation rows, never on test rows
+  rows: 100
+  target: resources                    # as in the EZKL docs example; "accuracy" is the alternative
+
+srs_mode: download                     # download = EZKL get_srs (real runs); insecure_local = TESTS ONLY
+
+memory:
+  mem_gb: 20
+  enforce_limit: true                  # false only for tests on machines without systemd
+
+runs:
+  first_sample_index: 0                # the single-input run
+  proof_sample: 20                     # extra proofs on randomly chosen test rows (report this number)
+  seed: 20261027
+  full_test_fidelity: true             # quantized-vs-FP32 comparison on every test row (witness only, no proof)

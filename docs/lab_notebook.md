@@ -9,3 +9,15 @@
 ## 2026-10-27: Phase 0 verification
 - ML env (.venv-ml, Python 3.12): torch 2.14.1+cu132, built for CUDA 13.2; GPU capability (12, 0), sm_120 in arch list; 2048x2048 matmul OK
 - Memory guard self-test: PASS (limit-enforced kill rc=-9 at ~445 MB under a 0.5 GB limit, no swap growth); pytest 5 passed
+
+## 2026-10-27: Phase 1
+- Adult (UCI, CC BY 4.0): 26,048 train / 6,513 val / 16,281 test, 45 features, sex and race excluded from inputs
+- logreg: 46 params, test acc 0.8526, TPR 0.601, FPR 0.070; MLP (32,16): 2,017 params, test acc 0.8579, TPR 0.606, FPR 0.064
+- Sex demographic-parity difference ~0.17 (both); race groups "Other" (n=135) and "Amer-Indian-Eskimo" (n=159) too small for reliable gaps
+- ONNX (opset 18, batch 1): max |logit diff| 7.6e-06 (logreg), 1.9e-06 (mlp); 0 decision mismatches on 16,281 rows
+
+## 2026-10-28: Phase 2 (EZKL 23.0.5 baseline, logistic regression)
+- Visibility: input public, output public, params fixed (EZKL defaults); calibrated scale 13/13; SRS downloaded from kzg.ezkl.xyz (4,194,564 B)
+- 21/21 proofs valid. Prove median 0.915 s, verify median 18.7 ms, proof ~23.7 KB, peak RSS ~283 MB, pk 138 MB, vk 66.8 KB
+- Fidelity over 16,281 test rows: max |logit err| 5.25e-4, mean 1.21e-4, decision agreement 100%
+- Bug found and fixed: get_srs is async in 23.0.5 (needs a running event loop); earlier sandbox tests had used a local SRS and missed it

@@ -1,4 +1,24 @@
 {
+  "artifacts/ezkl/logreg/phase2_ezkl-20261028T232617Z/kzg.srs": {
+    "bytes": 4194564,
+    "sha256": "90807800a1c3b248a452e1732c45ee5099f38b737356f5542c0584ec9c3ebb45"
+  },
+  "artifacts/ezkl/logreg/phase2_ezkl-20261028T232617Z/model.compiled": {
+    "bytes": 4484,
+    "sha256": "e8813d7d9dec6aacfee869848d5addc3d98c0c308dcbdca64632cb9df50271f7"
+  },
+  "artifacts/ezkl/logreg/phase2_ezkl-20261028T232617Z/pk.key": {
+    "bytes": 138479371,
+    "sha256": "6be0f26d2c873f484e4314126c085b60b038400f18062c296cacbf824b2b2b54"
+  },
+  "artifacts/ezkl/logreg/phase2_ezkl-20261028T232617Z/settings.json": {
+    "bytes": 1318,
+    "sha256": "4cda27ac9a312460189addc2837be35d743270f92f0b92bbad8639d5c1a4f03b"
+  },
+  "artifacts/ezkl/logreg/phase2_ezkl-20261028T232617Z/vk.key": {
+    "bytes": 66823,
+    "sha256": "d435532b39dc2f84363f75a781439b6c557d9c138b82067a0685d332820b723b"
+  },
   "data/adult/processed/feature_ranges.json": {
     "bytes": 2681,
     "sha256": "015ae21f503c0eb72fd14b02bbab1971635bc3bdb836387eb470e124efed7800"
