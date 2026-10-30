@@ -13,6 +13,7 @@ import asyncio
 import hashlib
 import inspect
 import json
+import shutil
 import sys
 import time
 import traceback
@@ -98,17 +99,27 @@ def step_setup(a: dict[str, Any]) -> dict[str, Any]:
             setattr(ra, key, val)
 
     T: dict[str, float] = {}
-    _require(_timed("gen_settings", T, ezkl.gen_settings, a["model"], str(p["settings"]), py_run_args=ra), "gen_settings")
-    calib_kwargs: dict[str, Any] = {}
-    if a.get("calibration_scales"):
-        calib_kwargs["scales"] = list(a["calibration_scales"])   # documented option: scales to try
-    _require(_timed("calibrate_settings", T, ezkl.calibrate_settings,
-                    a["calibration_data"], a["model"], str(p["settings"]), a["calibration_target"], **calib_kwargs),
-             "calibrate_settings")
+    if a.get("settings_source"):
+        # Reuse another circuit's settings verbatim (no calibration), so only the weights differ (security tests).
+        shutil.copyfile(a["settings_source"], p["settings"])
+        T["gen_settings"] = 0.0
+        T["calibrate_settings"] = 0.0
+    else:
+        _require(_timed("gen_settings", T, ezkl.gen_settings, a["model"], str(p["settings"]), py_run_args=ra), "gen_settings")
+        calib_kwargs: dict[str, Any] = {}
+        if a.get("calibration_scales"):
+            calib_kwargs["scales"] = list(a["calibration_scales"])   # documented option: scales to try
+        _require(_timed("calibrate_settings", T, ezkl.calibrate_settings,
+                        a["calibration_data"], a["model"], str(p["settings"]), a["calibration_target"], **calib_kwargs),
+                 "calibrate_settings")
     _require(_timed("compile_circuit", T, ezkl.compile_circuit, a["model"], str(p["compiled"]), str(p["settings"])), "compile_circuit")
 
     run_args = json.loads(p["settings"].read_text())["run_args"]
-    if a["srs_mode"] == "download":
+    if a.get("srs_source") and Path(a["srs_source"]).exists():
+        # Reuse one existing SRS file so several circuits provably share the same SRS (security tests).
+        shutil.copyfile(a["srs_source"], p["srs"])
+        T["srs"] = 0.0
+    elif a["srs_mode"] == "download":
         _timed("srs", T, ezkl.get_srs, settings_path=str(p["settings"]), srs_path=str(p["srs"]))
     elif a["srs_mode"] == "insecure_local":      # TEST ONLY: locally generated SRS is NOT secure
         _timed("srs", T, ezkl.gen_srs, str(p["srs"]), run_args["logrows"])

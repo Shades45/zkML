@@ -27,3 +27,10 @@
 - Public/private/fixed/polycommit: 282 rows. Hashing adds ~35 rows per hashed value (1,565 for 45 inputs, 1,606 for 46 weights, +43 for 1 output)
 - Hashed modes vs baseline: prove 0.89 s -> ~1.45 s, verify 18.5 -> ~25 ms, pk 138 -> 329 MB, peak RSS ~280 -> ~650-720 MB
 - polycommit: +7 MB pk, +0.8 KB proof; how a verifier checks the commitment is UNVERIFIED
+
+## 2026-10-30: Phase 4 (verification security tests, ezkl 23.0.5)
+- 19/19 tests passed. Tampered artifacts rejected by the cryptographic verifier: 11/11; substitution and claim cases rejected by the full pipeline: 4/4; honest proofs accepted: 2/2
+- Hashed weights: model B's honest proof was ACCEPTED by the cryptographic verifier under model A's key (identical vk, also in identical settings); only the public weight hash (claim check) distinguishes the models
+- Fixed weights: model B's proof was rejected under model A's key (the key carries the model)
+- Unauthenticated fields (observed): hex_proof, pretty_public_inputs, timestamp edits do not change verification; claim checks must read instances
+- Label bug: truncate_proof classified "other" (message "Multi-opening proof was invalid" is a cryptographic rejection); fix in next bundle

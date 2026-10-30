@@ -34,3 +34,10 @@ Weight binding: fixed modes rely on the verification key (expected, to be tested
 | private_input_hashed_weights | private | hashed/public | public | hash of weights; outputs (1) | 1888 | 3.3 | 1.42 | 24.1 | 21.8 | 329 | 80 | 635 | 3.78e-04 | 5/5 |
 | polycommit_weights | public | polycommit | public | inputs (45 values); outputs (1); weight commitment carried in the proof (how to check it: UNVERIFIED) | 282 | 1.5 | 0.88 | 18.3 | 24.5 | 145 | 67 | 293 | 3.78e-04 | 5/5 |
 | hashed_output_private_input | private | hashed/public | hashed/public | hash of weights; hash of outputs | 1931 | 4.0 | 1.44 | 25.5 | 21.8 | 329 | 80 | 646 | 3.80e-04 | 5/5 |
+
+## ezkl 23.0.5: what verification checks (observed 2026-10-30, run phase4_security-20261030T034429Z)
+- Authenticated: the proof bytes and the public instances (inputs, outputs, weight hash where present), under the given verification key, settings and SRS
+- Not authenticated (editing them did not change the result): hex_proof, pretty_public_inputs, timestamp. A claim check must decode `instances`
+- Model binding: fixed weights, the verification key differs per model (proof of another model rejected). Hashed weights, the key was identical for two different models, so only the public weight hash identifies the model. Private weights: no binding value exists in the public inputs (not tested here)
+- Tampering rejected by the cryptographic verifier: 11/11 cases (changed output, changed input, flipped byte, truncated proof, swapped or junk weight hash, two wrong keys, requantized circuit, other model's proof under a fixed-weights key, reused proof with other input)
+- Not tested: zero-knowledge of hidden values, polycommit checking, SRS provenance, separate-machine verification
