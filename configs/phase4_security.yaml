@@ -1,0 +1,20 @@
+# Phase 4: do verification and the claim check reject tampering? Change values here, not in code.
+phase1_config: configs/phase1.yaml
+model_a_onnx: models/saved/logreg.onnx
+artifacts_dir: artifacts/ezkl/security          # git-ignored
+srs_mode: download                              # download | insecure_local (TESTS ONLY)
+memory:
+  mem_gb: 20
+  enforce_limit: true
+calibration:
+  source_split: val
+  rows: 100
+  target: resources
+scale_main: 13        # scale of the Phase 2 and Phase 3 circuits
+scale_alt: 11         # a second quantization, used for the "requantized model" case
+model_b:              # a different model with the same architecture: model A plus Gaussian noise on every parameter
+  noise_std: 0.1
+  seed: 4242
+input_rows:
+  primary: 0          # test row used for the honest proofs
+  other: 1            # a different row, used for the "different input" cases

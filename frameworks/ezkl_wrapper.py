@@ -72,6 +72,8 @@ class EzklFramework(ZkmlFramework):
             "calibration_scales": config.get("calibration_scales"),
             "run_args": config["run_args"],
             "srs_mode": config["srs_mode"],
+            "srs_source": str(config["srs_source"]) if config.get("srs_source") else None,
+            "settings_source": str(config["settings_source"]) if config.get("settings_source") else None,
         }, tag="main")
         if not res.ok:
             raise RuntimeError(f"EZKL setup failed: {res.details.get('error')}\n{res.details.get('traceback', '')}")
