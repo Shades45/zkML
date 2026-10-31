@@ -69,6 +69,8 @@ def classify_error(error: str | None) -> str:
         return "cryptographic (constraint system not satisfied)"
     if "Transcript error" in error:
         return "malformed proof (transcript error)"
+    if "Multi-opening proof was invalid" in error:
+        return "cryptographic (opening proof invalid)"
     if "failed to load vk" in error:
         return "incompatible verification key (could not be loaded)"
     if "worker produced no result" in error:

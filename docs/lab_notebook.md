@@ -34,3 +34,17 @@
 - Fixed weights: model B's proof was rejected under model A's key (the key carries the model)
 - Unauthenticated fields (observed): hex_proof, pretty_public_inputs, timestamp edits do not change verification; claim checks must read instances
 - Label bug: truncate_proof classified "other" (message "Multi-opening proof was invalid" is a cryptographic rejection); fix in next bundle
+
+## 2026-10-31: Phase 5 (scale sweep 7-17, logreg and MLP, ezkl 23.0.5, baseline visibility)
+- First full run lost 5 MLP setups to a network failure while downloading the SRS; the resumable re-run completed them (no partial results)
+- Scale >= 13: 0 decision flips in 16,281 rows for both models; all group metrics identical to FP32. Flips: logreg s7 13; mlp s7 34, s9 15, s11 3
+- Paired bootstrap (1,000 resamples, 95%): accuracy change at most -0.03 pp; DPD (sex) change -0.12 pp at logreg s7 and mlp s9 (intervals exclude 0, tiny, no multiple-comparison correction); race intervals include 0; groups Other (n=135) and Amer-Indian-Eskimo (n=159) too small
+- Cost flat across scales (pk 138 MB, proof 23.7 KB; circuit rows 259-282 logreg, 2,771 mlp); prove 0.85-1.49 s and verify 18-30 ms vary with machine state (verify varies too), not scale
+- results.csv rows with run id phase5_scale_sweep-20261030T104424Z are a --rows 300 trial; exclude them
+
+## 2026-10-31: Phase 5 (scale sweep 7-17, logreg and MLP, ezkl 23.0.5, baseline visibility)
+- First full run lost 5 MLP setups to a network failure while downloading the SRS; the resumable re-run completed them (no partial results)
+- Scale >= 13: 0 decision flips in 16,281 rows for both models; all group metrics identical to FP32. Flips: logreg s7 13; mlp s7 34, s9 15, s11 3
+- Paired bootstrap (1,000 resamples, 95%): accuracy change at most -0.03 pp; DPD (sex) change -0.12 pp at logreg s7 and mlp s9 (intervals exclude 0, tiny, no multiple-comparison correction); race intervals include 0; groups Other (n=135) and Amer-Indian-Eskimo (n=159) too small
+- Cost flat across scales (pk 138 MB, proof 23.7 KB; circuit rows 259-282 logreg, 2,771 mlp); prove 0.85-1.49 s and verify 18-30 ms vary with machine state (verify varies too), not scale
+- results.csv rows with run id phase5_scale_sweep-20261030T104424Z are a --rows 300 trial; exclude them

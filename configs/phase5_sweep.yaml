@@ -1,0 +1,29 @@
+# Phase 5: quantization-scale sweep. Change values here, not in code.
+phase1_config: configs/phase1.yaml
+framework: ezkl
+dataset: adult
+models:
+  logreg: models/saved/logreg.onnx
+  mlp: models/saved/mlp.onnx
+scales: [7, 9, 11, 13, 15, 17]     # EZKL input_scale = param_scale = s, i.e. values are multiplied by 2^s (s fractional bits)
+run_args:                          # baseline visibility (the Phase 2 setting)
+  input_visibility: public
+  output_visibility: public
+  param_visibility: fixed
+calibration:
+  source_split: val
+  rows: 100
+  target: resources
+srs_mode: download                 # download | insecure_local (TESTS ONLY)
+memory:
+  mem_gb: 20
+  enforce_limit: true
+runs:
+  proofs_per_variant: 5            # proofs for timing; the same test rows in every variant
+  seed: 20261027
+output_dir: results/phase5
+artifacts_dir: artifacts/ezkl/sweep   # git-ignored
+analysis:
+  bootstrap_resamples: 1000
+  bootstrap_seed: 20261027
+  confidence: 0.95

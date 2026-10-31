@@ -1,0 +1,82 @@
+{
+  "model": "mlp",
+  "scale": 11,
+  "ezkl_version": "23.0.5",
+  "srs_mode": "download",
+  "srs_sha256": "90807800a1c3b248a452e1732c45ee5099f38b737356f5542c0584ec9c3ebb45",
+  "run_id": "phase5_scale_sweep-20261030T120416Z",
+  "circuit_rows": 2771,
+  "total_assignments": 5543,
+  "logrows": 15,
+  "setup_s": 3.9889473600014753,
+  "setup_stage_s": {
+    "gen_settings": 0.02325311800086638,
+    "calibrate_settings": 1.9669124649990408,
+    "compile_circuit": 0.0021339560007618275,
+    "srs": 0.8327932200008945,
+    "setup": 1.1638546009999118
+  },
+  "setup_peak_rss_mb": 160.9,
+  "pk_bytes": 138479371,
+  "vk_bytes": 66823,
+  "srs_bytes": 4194564,
+  "proofs": 5,
+  "valid_proofs": 5,
+  "prove_s": {
+    "median": 1.2744,
+    "min": 1.2188,
+    "max": 1.3592
+  },
+  "verify_s": {
+    "median": 0.0268,
+    "min": 0.0251,
+    "max": 0.0275
+  },
+  "proof_bytes": {
+    "median": 23713.0,
+    "min": 23677.0,
+    "max": 23762.0
+  },
+  "peak_rss_mb": {
+    "median": 387.4,
+    "min": 355.4,
+    "max": 397.1
+  },
+  "fidelity": {
+    "n": 16281,
+    "nan_outputs": 0,
+    "max_abs": 0.008338570594787598,
+    "mean_abs": 0.0016240602526551755,
+    "decision_flips": 3,
+    "decision_agreement": 0.9998157361341441
+  },
+  "settings_run_args": {
+    "input_scale": 11,
+    "param_scale": 11,
+    "rebase_scale": null,
+    "scale_rebase_multiplier": 1,
+    "lookup_range": [
+      0,
+      0
+    ],
+    "logrows": 15,
+    "num_inner_cols": 2,
+    "variables": [
+      [
+        "batch_size",
+        1
+      ]
+    ],
+    "input_visibility": "Public",
+    "output_visibility": "Public",
+    "param_visibility": "Fixed",
+    "rebase_frac_zero_constants": false,
+    "check_mode": "UNSAFE",
+    "decomp_base": 16384,
+    "decomp_legs": 2,
+    "bounded_log_lookup": false,
+    "ignore_range_check_inputs_outputs": false,
+    "epsilon": 2.220446049250313e-16,
+    "disable_freivalds": false
+  }
+}
