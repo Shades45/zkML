@@ -29,12 +29,13 @@ class EzklFramework(ZkmlFramework):
     name = "ezkl"
 
     def __init__(self, work_dir: str | Path, mem_gb: float = 20.0, enforce_limit: bool = True,
-                 python: str = sys.executable) -> None:
+                 python: str = sys.executable, timeout_s: float | None = None) -> None:
         self.work_dir = Path(work_dir)
         self.work_dir.mkdir(parents=True, exist_ok=True)
         self.mem_gb = mem_gb
         self.enforce_limit = enforce_limit
         self.python = python
+        self.timeout_s = timeout_s
         self._last: dict[str, StepResult] = {}
         self._counter = 0
 
@@ -50,7 +51,7 @@ class EzklFramework(ZkmlFramework):
         args = {**args, "result_path": str(result_path)}
         args_path.write_text(json.dumps(args, indent=2))
         g = guard.run_guarded([self.python, str(WORKER), step, str(args_path)],
-                              mem_gb=self.mem_gb, use_systemd=self.enforce_limit)
+                              mem_gb=self.mem_gb, use_systemd=self.enforce_limit, timeout_s=self.timeout_s)
         if result_path.exists():
             details = json.loads(result_path.read_text())
         else:
@@ -73,6 +74,9 @@ class EzklFramework(ZkmlFramework):
             "run_args": config["run_args"],
             "srs_mode": config["srs_mode"],
             "srs_source": str(config["srs_source"]) if config.get("srs_source") else None,
+            "srs_cache_dir": str(config.get("srs_cache_dir", REPO_ROOT / "artifacts" / "srs_cache")),
+            "srs_hash_file": str(config.get("srs_hash_file", REPO_ROOT / "configs" / "srs_sha256.json")),
+            "srs_max_mb": config.get("srs_max_mb", 1000),   # refuse (and report) downloads estimated above this size
             "settings_source": str(config["settings_source"]) if config.get("settings_source") else None,
         }, tag="main")
         if not res.ok:
@@ -120,21 +124,49 @@ class EzklFramework(ZkmlFramework):
 
     # ------------------------------------------------------------------ fidelity helper
     def quantized_logits(self, artifacts: Artifacts, X: np.ndarray, progress_every: int = 2000) -> np.ndarray:
-        """Circuit (quantized) output for every row of X, via witness generation only (no proving)."""
+        """Circuit (quantized) outputs for every row of X, via witness generation only (no proving).
+
+        Returns shape (n,) for a single-output model and (n, n_outputs) otherwise. Rows whose output is not
+        readable in the witness are NaN.
+        """
         import ezkl
 
         tmp = artifacts.directory / "fidelity_tmp"
         tmp.mkdir(exist_ok=True)
         inp, wit = tmp / "input.json", tmp / "witness.json"
         P = artifacts.paths
-        out = np.empty(len(X), dtype=np.float64)
+        out: np.ndarray | None = None
         t0 = time.perf_counter()
         for i in range(len(X)):
-            inp.write_text(json.dumps({"input_data": [X[i].astype(float).tolist()]}))
+            inp.write_text(json.dumps({"input_data": [X[i].astype(float).reshape(-1).tolist()]}))
             ezkl.gen_witness(str(inp), str(P["compiled"]), str(wit), str(P["vk"]), str(P["srs"]))
             w = json.loads(wit.read_text())
             rescaled = w["pretty_elements"].get("rescaled_outputs")
-            out[i] = float(rescaled[0][0]) if rescaled else float("nan")
+            values = np.array([float(v) for row in rescaled for v in row]) if rescaled else None
+            if out is None:
+                out = np.full((len(X), len(values) if values is not None else 1), np.nan)
+            if values is not None:
+                out[i, : len(values)] = values
             if progress_every and (i + 1) % progress_every == 0:
                 print(f"  fidelity: {i + 1}/{len(X)} rows ({time.perf_counter() - t0:.0f}s)", flush=True)
-        return out
+        assert out is not None
+        return out[:, 0] if out.shape[1] == 1 else out
+
+    def fidelity_guarded(self, artifacts: Artifacts, X: np.ndarray, tag: str = "fidelity") -> tuple[np.ndarray | None, StepResult]:
+        """Quantized outputs for the rows of X, computed in a guarded subprocess (memory limit and timeout apply).
+
+        Returns (outputs, step result); outputs is None if the step failed. Shape (n,) for one output, else (n, n_outputs).
+        """
+        tmp = artifacts.directory / f"{tag}_tmp"
+        tmp.mkdir(exist_ok=True)
+        inputs_npy, out_npy = tmp / "inputs.npy", tmp / "outputs.npy"
+        np.save(inputs_npy, np.asarray(X, dtype=np.float32))
+        out_npy.unlink(missing_ok=True)
+        res = self._run_step("fidelity", {
+            "paths": {k: str(v) for k, v in artifacts.paths.items()},
+            "inputs_npy": str(inputs_npy), "out_npy": str(out_npy), "tmp_dir": str(tmp / "work"),
+        }, tag=tag)
+        if not res.ok or not out_npy.exists():
+            return None, res
+        out = np.load(out_npy)
+        return (out[:, 0] if out.shape[1] == 1 else out), res

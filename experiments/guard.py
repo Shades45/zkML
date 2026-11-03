@@ -87,6 +87,23 @@ def build_command(cmd: list[str], mem_gb: float, use_systemd: bool) -> list[str]
     ]
 
 
+def _kill_tree(proc: subprocess.Popen, ps: psutil.Process) -> None:
+    """Kill a process and all its children (used for timeouts)."""
+    try:
+        victims = ps.children(recursive=True) + [ps]
+    except psutil.Error:
+        victims = [ps]
+    for p in victims:
+        try:
+            p.kill()
+        except psutil.Error:
+            pass
+    try:
+        proc.wait(timeout=15)
+    except subprocess.TimeoutExpired:
+        pass
+
+
 def run_guarded(
     cmd: list[str],
     mem_gb: float = 20.0,
@@ -95,6 +112,7 @@ def run_guarded(
     swap_tolerance_mb: float = 64.0,
     throttle_temp_c: float = 95.0,
     cwd: str | None = None,
+    timeout_s: float | None = None,
 ) -> dict[str, Any]:
     """Run cmd and return a dict of measurements plus a validity verdict."""
     full = build_command(cmd, mem_gb, use_systemd)
@@ -109,7 +127,12 @@ def run_guarded(
     t0 = time.monotonic()
     proc = subprocess.Popen(full, cwd=cwd)
     ps = psutil.Process(proc.pid)
+    timed_out = False
     while proc.poll() is None:
+        if timeout_s is not None and time.monotonic() - t0 > timeout_s:
+            timed_out = True
+            _kill_tree(proc, ps)
+            break
         peak_rss = max(peak_rss, _tree_rss_mb(ps))
         swap_max = max(swap_max, _swap_used_mb())
         t = _cpu_package_temp_c()
@@ -123,10 +146,12 @@ def run_guarded(
     rc = proc.returncode
 
     swap_increase = swap_max - swap_before
-    killed = rc in (-9, 137)
+    killed = rc in (-9, 137) and not timed_out
     throttled = temp_max is not None and temp_max >= throttle_temp_c
 
     reasons: list[str] = []
+    if timed_out:
+        reasons.append(f"timeout after {timeout_s:.0f} s (process killed)")
     if rc != 0:
         reasons.append(f"nonzero exit code {rc}")
     if killed:
@@ -150,6 +175,7 @@ def run_guarded(
         "cpu_temp_max_c": temp_max,
         "cpu_freq_mean_mhz": round(sum(freqs) / len(freqs), 1) if freqs else None,
         "cpu_freq_min_mhz": round(min(freqs), 1) if freqs else None,
+        "timed_out": timed_out,
         "killed_suspected": killed,
         "throttle_suspected": throttled,
         "valid": not reasons,
