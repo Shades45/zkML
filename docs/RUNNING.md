@@ -1,0 +1,86 @@
+# Running the project
+
+Thesis: **Cryptographic Verifiability in Privacy-Preserving Machine Learning: A Zero-Knowledge Proof Approach.**
+This repository is the experiment harness. It proves machine-learning inferences in zero knowledge with EZKL, measures cost, quantization
+fidelity and per-group fairness effects, and tests that verification rejects tampering. All cryptography comes from existing tools (see
+"Third-party software"); nothing here implements a proof system.
+
+## Entry point
+
+There is no single script that does everything, because the steps need two Python environments and some take hours.
+`run_project.py` (standard library only) is the entry point and runs every step with the right environment:
+
+```bash
+python run_project.py status        # what is installed and which results exist
+python run_project.py list          # all steps, environment, rough duration, requirements
+python run_project.py demo          # status + headline results + a live proof/tamper demo (about 1 minute)
+python run_project.py run <step>    # run one step; extra arguments are passed on (e.g. run cnn-scaling --sizes 1)
+python run_project.py tests         # all unit tests, each group in its own environment
+```
+
+## Folder map
+
+| Folder | Content |
+|---|---|
+| `models/` | data preparation, training, ONNX export (Adult and MNIST); shared helpers (`thesis_common.py`) |
+| `frameworks/` | the common interface and the EZKL wrapper; each step runs in its own memory-guarded subprocess |
+| `experiments/` | one runner per phase, the memory guard (`guard.py`), the environment recorder, the live demo |
+| `security_tests/` | tampering and substitution tests (pytest) |
+| `analysis/` | bootstrap metrics, plots, flip analysis |
+| `configs/` | one YAML per experiment; nothing is configured by editing code |
+| `results/` | raw results (CSV, JSON, figures); never edited by hand |
+| `docs/` | this guide, threat model, security matrix, lab notebook |
+| `artifacts/`, `data/` | keys, SRS files, proofs, datasets (git-ignored; hashes are logged instead) |
+
+## One-time setup (Ubuntu, NVIDIA laptop GPU)
+
+```bash
+uv venv --python 3.12 .venv-ml && source .venv-ml/bin/activate
+uv pip install torch torchvision --index-url https://download.pytorch.org/whl/cu132   # the command PyTorch's selector gave for this laptop
+uv pip install scikit-learn onnx onnxscript onnxruntime numpy pandas fairlearn matplotlib pytest psutil pyyaml
+deactivate
+uv venv --python 3.12 .venv-ezkl && source .venv-ezkl/bin/activate
+uv pip install --require-hashes -r frameworks/ezkl/requirements.txt          # ezkl 23.0.5, hash-pinned
+uv pip install numpy pyyaml psutil onnx onnxruntime pytest
+```
+The memory guard uses `systemd-run --user`; start jobs from a normal desktop terminal. Check it with `python run_project.py run guard-selftest`.
+
+## Reproducing everything from scratch (in this order)
+
+`adult-prepare`, `adult-train`, `adult-export`, `baseline`, `visibility`, `security`, `sweep`, `analysis`, `flips`, `mnist-train`, `cnn-scaling`,
+then `tests`. Run timing-sensitive steps (`baseline`, `visibility`, `sweep`, `cnn-scaling`) from a plain terminal with other programs closed
+and the charger connected: swap growth or battery power during a run makes the measurement invalid by design (the guard records both;
+a k=8 CNN run on battery was about 1.5x slower). Every new `results.csv` row ends its `notes` with `power=AC|battery|unknown`.
+`cnn_summary.md` always covers every recorded CNN size; `python run_project.py run cnn-summary` rebuilds it without running anything,
+and `--force` keeps the replaced result in `results/phase6/replaced/`.
+
+## Suggested 15-20 minute walk-through for a supervisor
+
+1. (2 min) Research question and threat model: who proves, who verifies, what is hidden, what a proof does and does not show.
+2. (2 min) `python run_project.py status`: which phases have results on this machine.
+3. (3 min) `python run_project.py demo`: a proof is accepted, the verifier's view is shown, four cheating attempts are rejected.
+4. (8 min) Findings below, with the figures in `results/phase5/figures/`.
+5. (3 min) Limits and decisions needed: licenses for a second framework, scope.
+Run the demo once before the meeting so the SRS is cached and nothing downloads live.
+
+## Key findings (all on one laptop; EZKL 23.0.5)
+
+- **Models:** logistic regression 85.26% and MLP 85.79% test accuracy on UCI Adult (sex and race excluded from the inputs).
+- **Baseline:** 21/21 proofs valid; prove median 0.92 s, verify about 19 ms, proof about 23.7 KB; quantization changed no decision on 16,281 test rows (max logit error 5.25e-4).
+- **Visibility modes:** public, private and fixed settings cost nothing extra; hashing adds about 35 circuit rows per hashed value (about 1.6x proving time, 138 to 329 MB proving key, about 2.3x memory). Private weights give the verifier no model binding; hashed weights do.
+- **Security tests:** 11/11 tampering cases rejected by the verifier; 4/4 substitution cases rejected by verifier plus claim check. With hashed weights an honest proof of a different model verifies; only the public weight hash tells them apart, so a claim check on it is required. Some proof fields (`hex_proof`, `pretty_public_inputs`, `timestamp`) are not authenticated; claim checks must decode `instances`.
+- **Scale sweep (7 to 17):** no decision changes at scale 13 or higher. At low scales at most 0.21% of rows flip; the small demographic-parity shifts (-0.12 pp for sex) equal 13 of 10,860 male rows flipping. Cost is flat across scales.
+- **CNN scaling (MNIST, scale 7):** k = 1, 2, 4, 8 proven (47.7k to 409k circuit rows; prove 4.0 to 27.6 s; peak memory about 2.7x the proving key, 12 GB at k=8). k=16 (954k rows, 9.2 GB key) was killed at the 20 GiB cap.
+
+## Limits and open points
+
+- One zkML framework. A second one is blocked on license review (JSTprove grants no use rights without written permission; DeepProve's license restricts modification and sharing and carries indemnity and revocation terms).
+- EZKL's own license for v23.0.5 still has to be confirmed from its repository. The SRS is downloaded from the EZKL host; its trusted-setup provenance is unverified. Upstream reports an audit of v21.0.0 only; we use v23.0.5.
+- Not tested: that hidden values stay hidden (zero-knowledge), the `private_weights` mode against substitution, how a polycommit value is checked, verification on a separate machine.
+- One dataset family (UCI Adult, MNIST), small models. Small race groups (n=135 and 159) give very wide intervals.
+
+## Third-party software and data (cite with versions; exact versions are in `results/environment.json`)
+
+EZKL 23.0.5, PyTorch, ONNX and onnxruntime, scikit-learn, NumPy, pandas, fairlearn (cross-checks only), PyYAML, psutil, pytest, torchvision (MNIST download),
+uv, systemd. Data: UCI Adult (Becker and Kohavi, 1996, CC BY 4.0, doi:10.24432/C5XW20) and MNIST.
+The harness code, tests and documentation were written with AI assistance; check your university's disclosure rules.

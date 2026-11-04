@@ -29,3 +29,6 @@ target/
 # Logs
 *.log
 # <<< zkml harness ignore rules <<<
+
+# IDE settings
+.idea/

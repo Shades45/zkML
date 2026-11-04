@@ -11,7 +11,12 @@ For each size k (ascending) it
   3. proves and verifies `proofs_per_size` images.
 If a step runs out of memory (killed), exceeds the timeout, or fails, the size is recorded as a FINDING with the step
 and the reason, and (by default) larger sizes are not attempted. Finished sizes are skipped on re-runs;
-failed sizes are re-run only with --force.
+sizes are re-run only with --force. With --force, the previous cnn_k<k>.json is moved to results/phase6/replaced/
+(never deleted), so an overwritten result can always be compared or restored.
+
+cnn_summary.md is always rebuilt from ALL recorded sizes (every cnn_k<k>.json), not only the sizes of this run,
+and lists the run each size comes from. Rebuild it without running anything:
+    python experiments/phase6_cnn_scaling.py --summary-only
 
 Outputs: results/phase6/cnn_k<k>.json, results/phase6/cnn_summary.md, rows in results/results.csv.
 """
@@ -20,6 +25,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import statistics
 import sys
 from pathlib import Path
@@ -83,6 +89,46 @@ def summary_table(records: list[dict[str, Any]]) -> str:
                      f"{r['pk_bytes'] / 1e6:.0f} | {c['prove_s']['median']:.2f} | {1000 * c['verify_s']['median']:.1f} | {c['proof_bytes']['median'] / 1000:.1f} | "
                      f"{max(r['setup_peak_rss_mb'], c['peak_rss_mb']['median']):.0f} | {f['top1_agreement']:.3f} | {100 * f['circuit_accuracy']:.1f}% ({f['n']}) |")
     return "\n".join(lines) + "\n"
+
+
+SIZE_FILE = re.compile(r"cnn_k(\d+)\.json")
+
+
+def load_records(out_dir: Path) -> list[dict[str, Any]]:
+    """Every recorded size (cnn_k<k>.json directly in out_dir), sorted by k. Files in replaced/ are not read."""
+    files = [f for f in out_dir.glob("cnn_k*.json") if SIZE_FILE.fullmatch(f.name)]
+    return sorted((json.loads(f.read_text()) for f in files), key=lambda r: r["k"])
+
+
+def summary_text(records: list[dict[str, Any]]) -> str:
+    ok = [r["k"] for r in records if r["status"] == "ok"]
+    bad = [r for r in records if r["status"] != "ok"]
+    finding = (f"Largest size proven: k={max(ok)}." if ok else "No size was proven.") + (
+        f" First failure: k={bad[0]['k']} ({bad[0]['status']} at {bad[0]['failed_stage']})." if bad else " No failure within the sizes tried.")
+    sources = "\n".join(f"- k={r['k']}: {r.get('run_id', 'run id not recorded')}" for r in records)
+    return f"# Phase 6: CNN scaling with EZKL\n\n{summary_table(records)}\n{finding}\n\nSource run per size:\n{sources}\n"
+
+
+def write_summary(out_dir: Path) -> str:
+    text = summary_text(load_records(out_dir))
+    (out_dir / "cnn_summary.md").write_text(text)
+    return text
+
+
+def keep_replaced(f: Path) -> Path | None:
+    """Move an existing size file to out_dir/replaced/ before it is overwritten; returns the new path."""
+    if not f.exists():
+        return None
+    old = json.loads(f.read_text())
+    dest_dir = f.parent / "replaced"
+    dest_dir.mkdir(exist_ok=True)
+    dest = dest_dir / f"{f.stem}.{old.get('run_id', 'unknown-run')}.json"
+    n = 1
+    while dest.exists():
+        dest = dest_dir / f"{f.stem}.{old.get('run_id', 'unknown-run')}.{n}.json"
+        n += 1
+    f.rename(dest)
+    return dest
 
 
 def run_size(k: int, cfg: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
@@ -178,17 +224,21 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default="configs/phase6_cnn.yaml")
     ap.add_argument("--sizes", nargs="+", type=int)
-    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--force", action="store_true", help="re-run sizes that are already recorded (old files go to replaced/)")
+    ap.add_argument("--summary-only", action="store_true", help="rebuild cnn_summary.md from the recorded sizes; run nothing")
     ap.add_argument("--srs-mode", choices=["download", "insecure_local"])
     ap.add_argument("--no-memory-limit", action="store_true")
     args = ap.parse_args()
     cfg = yaml.safe_load(open(repo_path(args.config)))
+    out_dir = repo_path(cfg["output_dir"])
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if args.summary_only:
+        print(write_summary(out_dir))
+        return 0
     srs_mode = args.srs_mode or cfg["ezkl"]["srs_mode"]
     if srs_mode == "insecure_local":
         print("WARNING: insecure_local SRS is for tests only. Do NOT report these results.")
     sizes = args.sizes or cfg["cnn"]["sizes"]
-    out_dir = repo_path(cfg["output_dir"])
-    out_dir.mkdir(parents=True, exist_ok=True)
 
     run_id = start_run("phase6_cnn_scaling")
     print(f"run_id: {run_id} | sizes {sizes} | step timeout {cfg['limits']['step_timeout_s']}s | memory limit {cfg['limits']['mem_gb']} GiB")
@@ -222,19 +272,16 @@ def main() -> int:
         print(f"\n=== CNN k={k} ===")
         ctx["ref"] = onnx_outputs_per_sample(str(models_dir / f"mnist_cnn_k{k}.onnx"), X)
         rec = run_size(k, cfg, ctx)
+        moved = keep_replaced(f)
+        if moved is not None:
+            print(f"  previous result for k={k} kept as {moved.relative_to(out_dir)}")
         f.write_text(json.dumps(rec, indent=2, default=float) + "\n")
         records.append(rec)
         if rec["status"] != "ok" and cfg["limits"]["stop_after_failure"]:
             stopped = True
 
-    records.sort(key=lambda r: r["k"])
-    table = summary_table(records)
-    ok = [r["k"] for r in records if r["status"] == "ok"]
-    bad = [r for r in records if r["status"] != "ok"]
-    finding = (f"Largest size proven: k={max(ok)}." if ok else "No size was proven.") + (
-        f" First failure: k={bad[0]['k']} ({bad[0]['status']} at {bad[0]['failed_stage']})." if bad else " No failure within the sizes tried.")
-    (out_dir / "cnn_summary.md").write_text(f"# Phase 6: CNN scaling with EZKL\n\n{table}\n{finding}\n")
-    print("\n=== Summary ===\n" + table + "\n" + finding)
+    # The summary covers every recorded size, including sizes not run in this invocation.
+    print("\n=== Summary (all recorded sizes) ===\n" + write_summary(out_dir))
     return 0
 
 

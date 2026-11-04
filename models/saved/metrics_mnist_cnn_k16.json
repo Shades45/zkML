@@ -3,7 +3,7 @@
   "parameters": 12810,
   "test_accuracy": 0.9877,
   "seed": 20261027,
-  "run_id": "mnist_cnn-20261102T032400Z",
+  "run_id": "mnist_cnn-20261104T021140Z",
   "torch_version": "2.14.1+cu132",
   "epochs_run": 11,
   "best_epoch": 8,

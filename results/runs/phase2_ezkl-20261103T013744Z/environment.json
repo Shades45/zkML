@@ -1,0 +1,70 @@
+{
+  "timestamp_utc": "2026-11-03T01:37:44+00:00",
+  "note": "phase2_ezkl-20261103T013744Z",
+  "os": {
+    "kernel": "7.0.0-42-generic",
+    "machine": "x86_64",
+    "pretty_name": "Freedesktop SDK 25.08 (Flatpak runtime)",
+    "version_id": "25.08"
+  },
+  "cpu": {
+    "model": "Intel(R) Core(TM) i7-14650HX",
+    "threads": 24,
+    "mean_cur_mhz": 2092.2,
+    "package_temp_c": 49.0
+  },
+  "memory": {
+    "MemTotal_mb": 31204,
+    "MemAvailable_mb": 22128,
+    "SwapTotal_mb": 8192,
+    "SwapFree_mb": 8192
+  },
+  "gpu": {
+    "query": "FileNotFoundError(2, 'No such file or directory')",
+    "driver_max_cuda": null
+  },
+  "power": {
+    "cpu_governor": "powersave",
+    "intel_pstate_status": "active",
+    "intel_pstate_no_turbo": "0",
+    "platform_profile": null,
+    "ac_online": "0"
+  },
+  "tools": {
+    "git": "git version 2.56.0",
+    "rustup": "rustup 1.29.2 (d8c92c676 2026-10-21)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "uv": "uv 0.13.5 (x86_64-unknown-linux-gnu)",
+    "cmake": "cmake version 4.4.4",
+    "gcc": "gcc (GCC) 15.2.0",
+    "make": "GNU Make 4.4.1"
+  },
+  "python": {
+    "executable": "/home/shady/Drives/diddy/zkML/.venv-ezkl/bin/python",
+    "version": "3.12.15",
+    "prefix": "/home/shady/Drives/diddy/zkML/.venv-ezkl",
+    "packages": {
+      "ezkl": "23.0.5",
+      "flatbuffers": "25.12.19",
+      "iniconfig": "2.3.1",
+      "ml_dtypes": "0.6.0",
+      "numpy": "2.5.4",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.31.1",
+      "packaging": "26.3",
+      "pluggy": "1.7.0",
+      "protobuf": "7.36.2",
+      "psutil": "7.2.2",
+      "Pygments": "2.21.0",
+      "pytest": "9.2.0",
+      "PyYAML": "6.0.3",
+      "typing_extensions": "4.16.0"
+    }
+  },
+  "frameworks": {},
+  "git": {
+    "commit": "bc68512a3ce52807356af831209c449d53630e8e",
+    "dirty": true
+  }
+}

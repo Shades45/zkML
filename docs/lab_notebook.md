@@ -61,3 +61,11 @@
 - Scaling: pk doubles per logrows step; prove ~2x per doubling of k; RSS ~2.6-2.8x pk; proof 134.7 KB constant; verify 46 -> 290 ms
 - Fidelity (100 images): top-1 agreement 1.000 except k=4 (0.990); EZKL warns scale 7 is low. Larger sample and scale sweep for the CNN not done
 - results.csv: k=8 has 3 invalid + 6 valid rows; CNN used 3 proofs per size
+
+## 2026-11-04: Phase 6 results corrected; exclusions
+- 2026-11-03 run phase6_cnn_scaling-20261103T020341Z (--sizes 8 16 --force) ran on BATTERY (environment.json: ac_online 0) and overwrote cnn_k8.json, cnn_k16.json and cnn_summary.md
+- k=8 on battery: prove 41.67 s, verify 502 ms, setup 49.6 s, vs 27.61 s / 290 ms / 33.3-38.5 s on AC (about 1.5x slower); it passed the swap/kill/temperature rules, which do not check power
+- Restored the committed AC results (k=8 from phase6_cnn_scaling-20261102T093437Z) with git checkout; rebuilt cnn_summary.md from all cnn_k*.json (no proofs re-run)
+- results.csv: rows of phase6_cnn_scaling-20261103T020341Z are a battery measurement; exclude from timing results, report separately as a power-state observation
+- Runs with an environment record but no results (stopped early, cause not recorded): phase2_ezkl-20261103T013744Z, -014409Z, -015339Z; phase6_cnn_scaling-20261103T015429Z
+- Until the validity check covers power: run timing experiments on AC power only

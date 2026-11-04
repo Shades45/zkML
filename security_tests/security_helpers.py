@@ -89,7 +89,8 @@ def layout(kind: str, n_inputs: int) -> dict[str, Any]:
     raise ValueError(f"unknown layout kind {kind!r}")
 
 
-def check_claim(proof: dict[str, Any], claim: dict[str, Any], lay: dict[str, Any], scale: int) -> tuple[bool, list[str]]:
+def check_claim(proof: dict[str, Any], claim: dict[str, Any], lay: dict[str, Any], scale: int,
+                output_scale: int | None = None) -> tuple[bool, list[str]]:
     """Compare the proof's PUBLIC INSTANCES with what the verifier intends to accept.
 
     claim: {"weights_hash": hex|None, "input": [floats], "output": float}
@@ -107,7 +108,7 @@ def check_claim(proof: dict[str, Any], claim: dict[str, Any], lay: dict[str, Any
     expected_inputs = [ezkl.float_to_felt(x, scale) for x in claim["input"]]
     if [inst[i] for i in lay["inputs"]] != expected_inputs:
         reasons.append("public input differs from the intended input")
-    out = ezkl.felt_to_float(inst[lay["output"]], scale)
+    out = ezkl.felt_to_float(inst[lay["output"]], scale if output_scale is None else output_scale)
     if abs(out - claim["output"]) > 1e-9:
         reasons.append(f"public output {out:.6f} differs from the claimed output {claim['output']:.6f}")
     return not reasons, reasons

@@ -139,6 +139,26 @@
     "bytes": 1246791,
     "sha256": "2b2464164eb525aa028a1c8bb3047b84916deae7201b0c50c45e528c7c51435e"
   },
+  "artifacts/ezkl/cnn/phase6_cnn_scaling-20261103T020341Z/k8/kzg.srs": {
+    "bytes": 67109124,
+    "sha256": "d1a1655b4366a766d1578beb257849a92bf91cb1358c1a2c37ab180c5d3a204d"
+  },
+  "artifacts/ezkl/cnn/phase6_cnn_scaling-20261103T020341Z/k8/model.compiled": {
+    "bytes": 271003,
+    "sha256": "89d092485508450708673122ba89965b9192555c9f745de0b3022fb583b1dc5f"
+  },
+  "artifacts/ezkl/cnn/phase6_cnn_scaling-20261103T020341Z/k8/pk.key": {
+    "bytes": 4598204611,
+    "sha256": "b1b76928be4a61186e6dbcad21ff51f841faa86a4551d82969d048956d4f81cf"
+  },
+  "artifacts/ezkl/cnn/phase6_cnn_scaling-20261103T020341Z/k8/settings.json": {
+    "bytes": 49122,
+    "sha256": "20f7598712f282d2bd33235187f2c0ea884860afffe82621ed6052a04c7343fd"
+  },
+  "artifacts/ezkl/cnn/phase6_cnn_scaling-20261103T020341Z/k8/vk.key": {
+    "bytes": 1246791,
+    "sha256": "98f1a89c60b14eab82670e1857a743a409891161c1529c25bff1cb84d07b84c8"
+  },
   "artifacts/ezkl/logreg/phase2_ezkl-20261028T232617Z/kzg.srs": {
     "bytes": 4194564,
     "sha256": "90807800a1c3b248a452e1732c45ee5099f38b737356f5542c0584ec9c3ebb45"
@@ -669,23 +689,23 @@
   },
   "models/saved/metrics_mnist_cnn_k1.json": {
     "bytes": 508,
-    "sha256": "436101c6aec6db60e4091076dc85535a4379afdb155386d702ae5b156678be30"
+    "sha256": "4f80795113d1b91fc1b2dc463fc9730076d9af87dead1e2b464f4e350828a8e6"
   },
   "models/saved/metrics_mnist_cnn_k16.json": {
     "bytes": 512,
-    "sha256": "9affa1b16d9032396d92bdd694b2115c433d669d1b8a1c2776781b79af8be397"
+    "sha256": "66bc74a0f7410c0cfc16ef4e78f5a6c10609237148bde34391400ec4f799e6d8"
   },
   "models/saved/metrics_mnist_cnn_k2.json": {
     "bytes": 509,
-    "sha256": "b1816bce4331014f6a874362a271f95af7a423f51631a792777d211460356ebc"
+    "sha256": "4d7e64fb6b4aa989e3b20e503d8d2916bf73c9d0356f335ead887504e75059da"
   },
   "models/saved/metrics_mnist_cnn_k4.json": {
     "bytes": 507,
-    "sha256": "db343b794c49972960c87c3dc92a21847ff96ed0b1a5198932868cb16c97c3bd"
+    "sha256": "dbe84310f77e13d7c5951cbc0a8aa2b65f4e78d31cca9d49bfd930d82d2f60d6"
   },
   "models/saved/metrics_mnist_cnn_k8.json": {
     "bytes": 507,
-    "sha256": "2637af90b79b6c8216944165afa8a1fbe50ad936fbdcb410f3d06c22c9bc7305"
+    "sha256": "1e52f4b661d0d3f82c6180f43cbf7cc7288c889ab1c81f8ee2bf9ae82b36a024"
   },
   "models/saved/mlp.onnx": {
     "bytes": 14786,
