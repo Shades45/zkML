@@ -34,6 +34,7 @@ sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "models"))
 sys.path.insert(0, str(REPO_ROOT / "experiments"))
 
+import guard  # noqa: E402
 from frameworks.ezkl_wrapper import EzklFramework  # noqa: E402
 from thesis_common import load_config, repo_path, start_run, update_hash_log  # noqa: E402
 
@@ -77,7 +78,13 @@ def fidelity(circuit_logits: np.ndarray, ref_logits: np.ndarray, threshold: floa
 
 
 def base_row(common: dict[str, Any]) -> dict[str, Any]:
-    return {c: "" for c in CSV_COLUMNS} | common
+    """A results.csv row. The power state when the row is built is appended to `notes` (power=AC|battery|unknown);
+    the columns stay unchanged so existing results.csv files keep their header. Whether the measured steps ran
+    on battery is decided by the guard (invalid_reasons), which samples power during every step."""
+    row = {c: "" for c in CSV_COLUMNS} | common
+    power = f"power={guard.power_label(guard.ac_online())}"
+    row["notes"] = f"{row['notes']}; {power}" if row["notes"] else power
+    return row
 
 
 def main() -> int:

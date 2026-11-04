@@ -34,3 +34,38 @@
 - Fixed weights: model B's proof was rejected under model A's key (the key carries the model)
 - Unauthenticated fields (observed): hex_proof, pretty_public_inputs, timestamp edits do not change verification; claim checks must read instances
 - Label bug: truncate_proof classified "other" (message "Multi-opening proof was invalid" is a cryptographic rejection); fix in next bundle
+
+## 2026-10-31: Phase 5 (scale sweep 7-17, logreg and MLP, ezkl 23.0.5, baseline visibility)
+- First full run lost 5 MLP setups to a network failure while downloading the SRS; the resumable re-run completed them (no partial results)
+- Scale >= 13: 0 decision flips in 16,281 rows for both models; all group metrics identical to FP32. Flips: logreg s7 13; mlp s7 34, s9 15, s11 3
+- Paired bootstrap (1,000 resamples, 95%): accuracy change at most -0.03 pp; DPD (sex) change -0.12 pp at logreg s7 and mlp s9 (intervals exclude 0, tiny, no multiple-comparison correction); race intervals include 0; groups Other (n=135) and Amer-Indian-Eskimo (n=159) too small
+- Cost flat across scales (pk 138 MB, proof 23.7 KB; circuit rows 259-282 logreg, 2,771 mlp); prove 0.85-1.49 s and verify 18-30 ms vary with machine state (verify varies too), not scale
+- results.csv rows with run id phase5_scale_sweep-20261030T104424Z are a --rows 300 trial; exclude them
+
+## 2026-10-31: Phase 5 (scale sweep 7-17, logreg and MLP, ezkl 23.0.5, baseline visibility)
+- First full run lost 5 MLP setups to a network failure while downloading the SRS; the resumable re-run completed them (no partial results)
+- Scale >= 13: 0 decision flips in 16,281 rows for both models; all group metrics identical to FP32. Flips: logreg s7 13; mlp s7 34, s9 15, s11 3
+- Paired bootstrap (1,000 resamples, 95%): accuracy change at most -0.03 pp; DPD (sex) change -0.12 pp at logreg s7 and mlp s9 (intervals exclude 0, tiny, no multiple-comparison correction); race intervals include 0; groups Other (n=135) and Amer-Indian-Eskimo (n=159) too small
+- Cost flat across scales (pk 138 MB, proof 23.7 KB; circuit rows 259-282 logreg, 2,771 mlp); prove 0.85-1.49 s and verify 18-30 ms vary with machine state (verify varies too), not scale
+- results.csv rows with run id phase5_scale_sweep-20261030T104424Z are a --rows 300 trial; exclude them
+
+## 2026-11-02: Phase 6 part 1 (EZKL only)
+- Flip analysis: logreg s7 13 flips, all Male and positive-to-negative (9 broken, 4 fixed, net -0.031 pp); mlp s7 34, s9 15 (14 pos-to-neg), s11 3. The earlier DPD(sex) shifts of -0.12 pp equal 13/10,860 male rows flipping: counting effect
+- MNIST CNN (k=1..16): test accuracy 94.53, 96.69, 98.11, 98.43, 98.77 %; ONNX ops Conv, Gemm, MaxPool, Relu, Reshape; onnx vs torch <= 1.1e-5
+- EZKL scale 7: k=1,2,4 proven (rows 47.7k, 92.7k, 189k; logrows 16-18; pk 575, 1150, 2299 MB; prove 4.0, 7.7, 15.0 s; proof 134.7 KB; verify 46-176 ms). k=8 (409k rows, logrows 19, pk 4.6 GB): proofs generated but 0/3 valid, reason pending
+- SRS cache added; 26 logged downloads have 5 distinct hashes (logrows 15-19)
+
+## 2026-11-02: Phase 6 EZKL-only complete
+- CNN scale 7: k=1,2,4,8 proven; k=16 (954k rows, logrows 20, pk 9.2 GB) killed at prove under the 20 GiB cap (setup peak 16.0 GB, last prove sample 19.0 GB)
+- k=8 clean re-runs: prove 27.63 and 27.61 s, verify 280-290 ms, RSS ~12.0 GB, 3/3 valid twice. Earlier k=8 runs with swap growth (desktop open) were invalid and 10-25% slower
+- Scaling: pk doubles per logrows step; prove ~2x per doubling of k; RSS ~2.6-2.8x pk; proof 134.7 KB constant; verify 46 -> 290 ms
+- Fidelity (100 images): top-1 agreement 1.000 except k=4 (0.990); EZKL warns scale 7 is low. Larger sample and scale sweep for the CNN not done
+- results.csv: k=8 has 3 invalid + 6 valid rows; CNN used 3 proofs per size
+
+## 2026-11-04: Phase 6 results corrected; exclusions
+- 2026-11-03 run phase6_cnn_scaling-20261103T020341Z (--sizes 8 16 --force) ran on BATTERY (environment.json: ac_online 0) and overwrote cnn_k8.json, cnn_k16.json and cnn_summary.md
+- k=8 on battery: prove 41.67 s, verify 502 ms, setup 49.6 s, vs 27.61 s / 290 ms / 33.3-38.5 s on AC (about 1.5x slower); it passed the swap/kill/temperature rules, which do not check power
+- Restored the committed AC results (k=8 from phase6_cnn_scaling-20261102T093437Z) with git checkout; rebuilt cnn_summary.md from all cnn_k*.json (no proofs re-run)
+- results.csv: rows of phase6_cnn_scaling-20261103T020341Z are a battery measurement; exclude from timing results, report separately as a power-state observation
+- Runs with an environment record but no results (stopped early, cause not recorded): phase2_ezkl-20261103T013744Z, -014409Z, -015339Z; phase6_cnn_scaling-20261103T015429Z
+- Until the validity check covers power: run timing experiments on AC power only

@@ -62,6 +62,77 @@ def _sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def check_or_record_srs_hash(hash_file: Path, key: str, digest: str) -> str:
+    """First time: record the hash (the SRS host publishes none). Later: fail loudly on any mismatch."""
+    known = json.loads(hash_file.read_text()) if hash_file.exists() else {}
+    if key in known:
+        if known[key] != digest:
+            raise RuntimeError(f"SRS HASH MISMATCH for {key}: expected {known[key]}, got {digest}")
+        return "verified"
+    known[key] = digest
+    hash_file.parent.mkdir(parents=True, exist_ok=True)
+    hash_file.write_text(json.dumps(known, indent=2, sort_keys=True) + "\n")
+    return "recorded"
+
+
+def estimated_srs_mb(logrows: int) -> float:
+    """Rough SRS size in MB: 128 bytes x 2^logrows (observed 4,194,564 bytes for logrows 15; an estimate for other sizes)."""
+    return 128 * 2 ** logrows / 1e6
+
+
+def fetch_srs(download, dest: Path, logrows: int, cache_dir: str | None, hash_file: str | None,
+              retries: int = 4, sleep=time.sleep, max_mb: float | None = None) -> dict[str, Any]:
+    """Get the SRS for `logrows` into dest: from the local cache if present, otherwise by download with retries.
+
+    download(dest) must write the file (or raise). Every file, cached or fresh, is checked against the recorded
+    SHA-256 for this logrows value, so a corrupted cache or a changed download is detected.
+    """
+    key = f"kzg{logrows}.srs"
+    cache = Path(cache_dir) / key if cache_dir else None
+    hashes = Path(hash_file) if hash_file else None
+    info: dict[str, Any] = {"source": None, "attempts": 0, "hash_check": None}
+
+    if cache is not None and cache.exists():
+        shutil.copyfile(cache, dest)
+        info["source"] = "cache"
+    else:
+        if max_mb is not None and estimated_srs_mb(logrows) > max_mb:
+            raise RuntimeError(f"SRS for logrows {logrows} is about {estimated_srs_mb(logrows):.0f} MB (estimate: 128 bytes x 2^logrows), "
+                               f"above the {max_mb:.0f} MB limit; not downloading")
+        last: Exception | None = None
+        for attempt in range(1, retries + 1):
+            info["attempts"] = attempt
+            try:
+                download(dest)
+                if not dest.exists() or dest.stat().st_size == 0:
+                    raise RuntimeError("SRS download produced no file")
+                last = None
+                break
+            except Exception as exc:  # network problems are retried with growing pauses
+                last = exc
+                dest.unlink(missing_ok=True)
+                if attempt < retries:
+                    sleep(min(2 ** attempt, 30))
+        if last is not None:
+            raise RuntimeError(f"SRS download failed after {retries} attempts: {last!r}")
+        info["source"] = "download"
+
+    digest = _sha256(dest)
+    info["sha256"] = digest
+    if hashes is not None:
+        try:
+            info["hash_check"] = check_or_record_srs_hash(hashes, key, digest)
+        except RuntimeError:
+            dest.unlink(missing_ok=True)
+            if cache is not None:
+                cache.unlink(missing_ok=True)   # do not keep a file that failed the check
+            raise
+    if cache is not None and info["source"] == "download":
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(dest, cache)
+    return info
+
+
 def _require(cond: Any, what: str) -> None:
     if not cond:
         raise RuntimeError(f"{what} reported failure")
@@ -115,12 +186,19 @@ def step_setup(a: dict[str, Any]) -> dict[str, Any]:
     _require(_timed("compile_circuit", T, ezkl.compile_circuit, a["model"], str(p["compiled"]), str(p["settings"])), "compile_circuit")
 
     run_args = json.loads(p["settings"].read_text())["run_args"]
+    srs_info = {}
     if a.get("srs_source") and Path(a["srs_source"]).exists():
         # Reuse one existing SRS file so several circuits provably share the same SRS (security tests).
         shutil.copyfile(a["srs_source"], p["srs"])
         T["srs"] = 0.0
     elif a["srs_mode"] == "download":
-        _timed("srs", T, ezkl.get_srs, settings_path=str(p["settings"]), srs_path=str(p["srs"]))
+        def _download(dest: Path) -> None:
+            _call(ezkl.get_srs, settings_path=str(p["settings"]), srs_path=str(dest))
+
+        t_srs = time.perf_counter()
+        srs_info = fetch_srs(_download, p["srs"], run_args["logrows"], a.get("srs_cache_dir"), a.get("srs_hash_file"),
+                             retries=int(a.get("srs_retries", 4)), max_mb=a.get("srs_max_mb"))
+        T["srs"] = time.perf_counter() - t_srs
     elif a["srs_mode"] == "insecure_local":      # TEST ONLY: locally generated SRS is NOT secure
         _timed("srs", T, ezkl.gen_srs, str(p["srs"]), run_args["logrows"])
     else:
@@ -143,6 +221,7 @@ def step_setup(a: dict[str, Any]) -> dict[str, Any]:
         "sizes": {k: p[k].stat().st_size for k in ("settings", "compiled", "srs", "vk", "pk")},
         "srs_mode": a["srs_mode"],
         "srs_sha256": _sha256(p["srs"]),
+        "srs_info": srs_info,
     }
 
 
@@ -191,7 +270,32 @@ def step_verify(a: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
-STEPS = {"setup": step_setup, "prove": step_prove, "verify": step_verify}
+def step_fidelity(a: dict[str, Any]) -> dict[str, Any]:
+    """Quantized-circuit outputs for many rows (witness generation only), run under the guard like every other step."""
+    import ezkl
+    import numpy as np
+
+    P = a["paths"]
+    X = np.load(a["inputs_npy"])
+    tmp = Path(a["tmp_dir"])
+    tmp.mkdir(parents=True, exist_ok=True)
+    inp, wit = tmp / "input.json", tmp / "witness.json"
+    out = None
+    t0 = time.perf_counter()
+    for i in range(len(X)):
+        inp.write_text(json.dumps({"input_data": [X[i].astype(float).reshape(-1).tolist()]}))
+        ezkl.gen_witness(str(inp), P["compiled"], str(wit), P["vk"], P["srs"])
+        rescaled = json.loads(wit.read_text())["pretty_elements"].get("rescaled_outputs")
+        values = np.array([float(v) for row in rescaled for v in row]) if rescaled else None
+        if out is None:
+            out = np.full((len(X), len(values) if values is not None else 1), np.nan)
+        if values is not None:
+            out[i, : len(values)] = values
+    np.save(a["out_npy"], out)
+    return {"ok": True, "rows": int(len(X)), "core_seconds": time.perf_counter() - t0}
+
+
+STEPS = {"setup": step_setup, "prove": step_prove, "verify": step_verify, "fidelity": step_fidelity}
 
 
 def main() -> int:

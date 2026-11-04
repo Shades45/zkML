@@ -1,0 +1,78 @@
+{
+  "k": 8,
+  "parameters": 5258,
+  "fp32_test_accuracy": 0.9843,
+  "run_id": "phase6_cnn_scaling-20261102T093437Z",
+  "ezkl_version": "23.0.5",
+  "scale": 7,
+  "circuit_rows": 409152,
+  "total_assignments": 818304,
+  "logrows": 19,
+  "setup_s": 33.279560239000034,
+  "setup_peak_rss_mb": 8138.0,
+  "pk_bytes": 4598204611,
+  "vk_bytes": 1246791,
+  "srs_sha256": "d1a1655b4366a766d1578beb257849a92bf91cb1358c1a2c37ab180c5d3a204d",
+  "settings_run_args": {
+    "input_scale": 7,
+    "param_scale": 7,
+    "rebase_scale": null,
+    "scale_rebase_multiplier": 1,
+    "lookup_range": [
+      0,
+      0
+    ],
+    "logrows": 19,
+    "num_inner_cols": 2,
+    "variables": [
+      [
+        "batch_size",
+        1
+      ]
+    ],
+    "input_visibility": "Public",
+    "output_visibility": "Public",
+    "param_visibility": "Fixed",
+    "rebase_frac_zero_constants": false,
+    "check_mode": "UNSAFE",
+    "decomp_base": 16384,
+    "decomp_legs": 2,
+    "bounded_log_lookup": false,
+    "ignore_range_check_inputs_outputs": false,
+    "epsilon": 2.220446049250313e-16,
+    "disable_freivalds": false
+  },
+  "status": "ok",
+  "fidelity": {
+    "max_abs_logit_err": 0.3635106086730957,
+    "mean_abs_logit_err": 0.07479077696055174,
+    "top1_agreement": 1.0,
+    "circuit_accuracy": 0.99,
+    "fp32_accuracy": 0.99,
+    "n": 100
+  },
+  "proofs": 3,
+  "valid_proofs": 3,
+  "cost": {
+    "prove_s": {
+      "median": 27.61125474100004,
+      "min": 27.371826065999926,
+      "max": 27.80535104799992
+    },
+    "verify_s": {
+      "median": 0.28992050599993036,
+      "min": 0.28644559400004255,
+      "max": 0.29635103900000104
+    },
+    "proof_bytes": {
+      "median": 134650.0,
+      "min": 134254.0,
+      "max": 135015.0
+    },
+    "peak_rss_mb": {
+      "median": 12045.6,
+      "min": 11985.7,
+      "max": 12132.7
+    }
+  }
+}

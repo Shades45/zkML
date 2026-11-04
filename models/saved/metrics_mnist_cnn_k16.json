@@ -1,0 +1,24 @@
+{
+  "k": 16,
+  "parameters": 12810,
+  "test_accuracy": 0.9877,
+  "seed": 20261027,
+  "run_id": "mnist_cnn-20261104T021140Z",
+  "torch_version": "2.14.1+cu132",
+  "epochs_run": 11,
+  "best_epoch": 8,
+  "best_val_loss": 0.043039560317993164,
+  "export": {
+    "onnx_file": "models/saved/mnist_cnn_k16.onnx",
+    "operators": [
+      "Conv",
+      "Gemm",
+      "MaxPool",
+      "Relu",
+      "Reshape"
+    ],
+    "bytes": 61285,
+    "onnx_vs_torch_max_abs_diff": 5.7220458984375e-06,
+    "rows_checked": 200
+  }
+}

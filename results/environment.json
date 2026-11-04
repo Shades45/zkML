@@ -1,8 +1,8 @@
 {
-  "timestamp_utc": "2026-10-30T03:44:29+00:00",
-  "note": "phase4_security-20261030T034429Z",
+  "timestamp_utc": "2026-11-04T04:59:37+00:00",
+  "note": "demo-20261104T045937Z",
   "os": {
-    "kernel": "7.0.0-38-generic",
+    "kernel": "7.0.0-42-generic",
     "machine": "x86_64",
     "pretty_name": "Ubuntu 26.04.1 LTS",
     "version_id": "26.04"
@@ -10,12 +10,12 @@
   "cpu": {
     "model": "Intel(R) Core(TM) i7-14650HX",
     "threads": 24,
-    "mean_cur_mhz": 1226.9,
+    "mean_cur_mhz": 2880.0,
     "package_temp_c": 46.0
   },
   "memory": {
     "MemTotal_mb": 31204,
-    "MemAvailable_mb": 27371,
+    "MemAvailable_mb": 22923,
     "SwapTotal_mb": 8192,
     "SwapFree_mb": 8192
   },
@@ -28,7 +28,7 @@
     "intel_pstate_status": "active",
     "intel_pstate_no_turbo": "0",
     "platform_profile": "balanced",
-    "ac_online": "0"
+    "ac_online": "1"
   },
   "tools": {
     "git": "git version 2.53.0",
@@ -64,7 +64,7 @@
   },
   "frameworks": {},
   "git": {
-    "commit": "d75639360cb28e72f57192a64a9bea8f6f5325a7",
+    "commit": "bc68512a3ce52807356af831209c449d53630e8e",
     "dirty": true
   }
 }
