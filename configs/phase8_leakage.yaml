@@ -1,0 +1,51 @@
+# Phase 8: does anything the verifier receives leak private values? Change values here, not in code.
+# These tests can FIND leaks; they cannot PROVE zero-knowledge (that is a property of the proof system).
+phase1_config: configs/phase1.yaml
+framework: ezkl
+model_name: logreg
+model_onnx: models/saved/logreg.onnx
+dataset: adult
+artifacts_dir: artifacts/ezkl/leakage        # git-ignored
+output_dir: results/phase8
+srs_mode: download                           # download | insecure_local (TESTS ONLY)
+memory:
+  mem_gb: 20
+  enforce_limit: true
+calibration:
+  source_split: val
+  rows: 100
+  target: resources
+  scales: [13]                               # the Phase 2-4 scale, so these circuits match the earlier phases
+
+# Circuits used here (visibility values exactly as documented for ezkl 23.0.5)
+circuits:
+  baseline_public:  {input: public,        output: public, params: fixed}
+  private_input:    {input: private,       output: public, params: fixed}
+  hashed_input:     {input: hashed/public, output: public, params: fixed}
+  private_weights:  {input: public,        output: public, params: private}
+  hashed_weights:   {input: public,        output: public, params: hashed/public}   # only to cross-check weight quantization
+
+target_row: 0                                # test row used in T1 and T2
+
+t1_randomness:                               # same input proved several times: proof bytes must all differ
+  circuits: [private_input, hashed_input]
+  repeats: 3
+
+t2_plaintext:                                # search the verifier's files for the encoded private values
+  input_circuit: private_input
+  weight_circuit: private_weights
+  positive_control_circuit: baseline_public  # the same inputs are PUBLIC here: the search must find all of them
+  also_search_vk_of: [baseline_public]       # fixed weights: are raw weights visible in the verification key?
+
+t3_hash_guessing:                            # hashed_input: can a verifier recover the input from its public hash?
+  targets: 5                                 # first N test rows, each with a real proof
+  dictionary_split: test                     # candidate rows the attacker tries (scenario a)
+  dictionary_rows: null                      # null = all rows of that split
+  one_unknown_feature:                       # scenario b: attacker knows every feature except one, guesses its raw value
+    - {feature: age, low: 17, high: 90}
+    - {feature: hours-per-week, low: 1, high: 99}
+    - {feature: education-num, low: 1, high: 16}
+
+t4_output_linkage:                           # how often does the public output identify a row within the test set?
+  circuit: baseline_public
+  rows: null                                 # null = all test rows (witness only, no proofs)

@@ -69,3 +69,14 @@
 - results.csv: rows of phase6_cnn_scaling-20261103T020341Z are a battery measurement; exclude from timing results, report separately as a power-state observation
 - Runs with an environment record but no results (stopped early, cause not recorded): phase2_ezkl-20261103T013744Z, -014409Z, -015339Z; phase6_cnn_scaling-20261103T015429Z
 - Until the validity check covers power: run timing experiments on AC power only
+
+## 2026-11-05: Phase 8 leakage tests (run phase8_leakage-20261105T024418Z, ezkl 23.0.5, logreg, scale 13)
+- Unit tests: 27 (ml) + 93 (ezkl) passed
+- T1: same input proved 3x (private_input, hashed_input): 3/3 distinct proofs each, all verified, public values identical
+- T2: 10 non-zero private inputs and 46 weights not found in proof / vk.key / settings.json (hex both orders, raw 32 B both orders, decimal);
+  positive control 10/10 found in baseline proof; input encoding = witness; weight quantization reproduces EZKL weight hash
+- T3 (attacker: settings.json + ezkl.poseidon_hash, 4.8 ms/guess): dictionary of 16,281 test rows recovers 5/5 targets;
+  one unknown feature recovered 5/5 for age (74 guesses), hours-per-week (99), education-num (16)
+- Test set has 14,528 distinct feature vectors in 16,281 rows (duplicates; row 4 matched 4 identical rows)
+- T4: public logit unique for 68.3% of test rows; 97.8% in sets of size <= 5; class only: 2 sets
+- Conclusion: no leak found (not a proof of ZK); hashed visibility = binding, not hiding, for low-entropy inputs

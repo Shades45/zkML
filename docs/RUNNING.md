@@ -47,7 +47,7 @@ The memory guard uses `systemd-run --user`; start jobs from a normal desktop ter
 
 ## Reproducing everything from scratch (in this order)
 
-`adult-prepare`, `adult-train`, `adult-export`, `baseline`, `visibility`, `security`, `sweep`, `analysis`, `flips`, `mnist-train`, `cnn-scaling`,
+`adult-prepare`, `adult-train`, `adult-export`, `baseline`, `visibility`, `security`, `sweep`, `analysis`, `flips`, `mnist-train`, `cnn-scaling`, `leakage`,
 then `tests`. Run timing-sensitive steps (`baseline`, `visibility`, `sweep`, `cnn-scaling`) from a plain terminal with other programs closed
 and the charger connected: swap growth or battery power during a run makes the measurement invalid by design (the guard records both;
 a k=8 CNN run on battery was about 1.5x slower). Every new `results.csv` row ends its `notes` with `power=AC|battery|unknown`.
@@ -76,7 +76,11 @@ Run the demo once before the meeting so the SRS is cached and nothing downloads 
 
 - One zkML framework. A second one is blocked on license review (JSTprove grants no use rights without written permission; DeepProve's license restricts modification and sharing and carries indemnity and revocation terms).
 - EZKL's own license for v23.0.5 still has to be confirmed from its repository. The SRS is downloaded from the EZKL host; its trusted-setup provenance is unverified. Upstream reports an audit of v21.0.0 only; we use v23.0.5.
-- Not tested: that hidden values stay hidden (zero-knowledge), the `private_weights` mode against substitution, how a polycommit value is checked, verification on a separate machine.
+- Zero-knowledge itself is not something tests can show: it is a property of the proof system (cite it). Phase 8 (`leakage`) only searches
+  for leaks: proof randomness, private values in the verifier's files (with a positive control), guessing a hashed input, and what the public
+  output reveals. Passing those tests means no leak was found, not that none exists.
+- Not tested: side channels (time or file size depending on private values), the `private_weights` mode against substitution, how a polycommit
+  value is checked, verification on a separate machine.
 - One dataset family (UCI Adult, MNIST), small models. Small race groups (n=135 and 159) give very wide intervals.
 
 ## Third-party software and data (cite with versions; exact versions are in `results/environment.json`)
