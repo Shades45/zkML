@@ -1,24 +1,15 @@
 {
   "k": 16,
-  "status": "killed (memory limit or out-of-memory)",
-  "failed_stage": "prove (image 0)",
-  "reasons": [
-    "nonzero exit code -9",
-    "killed with SIGKILL (memory limit or OOM suspected)"
-  ],
-  "error": "worker produced no result file (killed or crashed)",
-  "peak_rss_mb": 19040.5,
-  "wall_s": 42.802,
   "parameters": 12810,
   "fp32_test_accuracy": 0.9877,
-  "run_id": "phase6_cnn_scaling-20261102T093437Z",
+  "run_id": "phase6_cnn_scaling-20261106T132343Z",
   "ezkl_version": "23.0.5",
   "scale": 7,
   "circuit_rows": 953996,
   "total_assignments": 1907992,
   "logrows": 20,
-  "setup_s": 67.68044282199992,
-  "setup_peak_rss_mb": 16013.9,
+  "setup_s": 68.82244900000023,
+  "setup_peak_rss_mb": 16012.3,
   "pk_bytes": 9196406979,
   "vk_bytes": 2491975,
   "srs_sha256": "54ef75911da76d7a6b7ea341998aaf66cb06c679c53e0a88a4fe070dd3add963",
@@ -51,6 +42,7 @@
     "epsilon": 2.220446049250313e-16,
     "disable_freivalds": false
   },
+  "status": "ok",
   "fidelity": {
     "max_abs_logit_err": 0.3302462100982666,
     "mean_abs_logit_err": 0.07520041682943701,
@@ -58,5 +50,29 @@
     "circuit_accuracy": 1.0,
     "fp32_accuracy": 1.0,
     "n": 100
+  },
+  "proofs": 3,
+  "valid_proofs": 3,
+  "cost": {
+    "prove_s": {
+      "median": 57.77728811599991,
+      "min": 56.74984672200026,
+      "max": 58.78348687400012
+    },
+    "verify_s": {
+      "median": 0.5969579350003187,
+      "min": 0.5900262760005717,
+      "max": 0.60317020399998
+    },
+    "proof_bytes": {
+      "median": 134703.0,
+      "min": 134224.0,
+      "max": 134978.0
+    },
+    "peak_rss_mb": {
+      "median": 23762.4,
+      "min": 23531.7,
+      "max": 23762.9
+    }
   }
 }

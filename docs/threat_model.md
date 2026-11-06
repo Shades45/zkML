@@ -24,7 +24,7 @@ committed or public values, produced the public output.
 
 | Party | Goal | Tested in |
 |---|---|---|
-| **Honest prover, honest verifier** | an accepted proof for a correct quantized inference | Phase 2 (21/21 valid), Phase 3 (40/40), Phase 6 (k = 1-8) |
+| **Honest prover, honest verifier** | an accepted proof for a correct quantized inference | Phase 2 (21/21 valid), Phase 3 (40/40), Phase 6 (k = 1-16) |
 | **Malicious prover** | make the verifier accept a wrong output, a different input, a different model, or a tampered proof | Phase 4 (11/11 tampering cases rejected by the verifier; 4/4 substitution cases rejected by verifier + claim check) |
 | **Curious verifier** | learn private inputs or private weights from what it receives | Phase 8 (T1-T3) |
 | **Party with a candidate list** (verifier or anyone who sees public values) | link a public value to a person in a list they already hold | Phase 8 (T3, T4) |

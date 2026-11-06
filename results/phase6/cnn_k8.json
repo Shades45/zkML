@@ -2,14 +2,14 @@
   "k": 8,
   "parameters": 5258,
   "fp32_test_accuracy": 0.9843,
-  "run_id": "phase6_cnn_scaling-20261102T093437Z",
+  "run_id": "phase6_cnn_scaling-20261106T131353Z",
   "ezkl_version": "23.0.5",
   "scale": 7,
   "circuit_rows": 409152,
   "total_assignments": 818304,
   "logrows": 19,
-  "setup_s": 33.279560239000034,
-  "setup_peak_rss_mb": 8138.0,
+  "setup_s": 33.18398289699962,
+  "setup_peak_rss_mb": 8094.1,
   "pk_bytes": 4598204611,
   "vk_bytes": 1246791,
   "srs_sha256": "d1a1655b4366a766d1578beb257849a92bf91cb1358c1a2c37ab180c5d3a204d",
@@ -55,24 +55,24 @@
   "valid_proofs": 3,
   "cost": {
     "prove_s": {
-      "median": 27.61125474100004,
-      "min": 27.371826065999926,
-      "max": 27.80535104799992
+      "median": 27.49203811300049,
+      "min": 27.418513593999705,
+      "max": 27.560853680000037
     },
     "verify_s": {
-      "median": 0.28992050599993036,
-      "min": 0.28644559400004255,
-      "max": 0.29635103900000104
+      "median": 0.3039602320004633,
+      "min": 0.29502895699988585,
+      "max": 0.31479314700027317
     },
     "proof_bytes": {
-      "median": 134650.0,
-      "min": 134254.0,
-      "max": 135015.0
+      "median": 134674.0,
+      "min": 134269.0,
+      "max": 134921.0
     },
     "peak_rss_mb": {
-      "median": 12045.6,
-      "min": 11985.7,
-      "max": 12132.7
+      "median": 11835.6,
+      "min": 11785.5,
+      "max": 11943.3
     }
   }
 }

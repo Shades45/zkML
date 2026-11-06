@@ -1,0 +1,97 @@
+== cnn-scaling (ezkl environment, about 30-90 min): Phase 6: how large a CNN can EZKL prove? (stops at the first failure)
+   $ /home/shady/Drives/diddy/zkML/.venv-ezkl/bin/python experiments/phase6_cnn_scaling.py --sizes 1 2 4 8 --force
+
+
+
+ <------------- Numerical Fidelity Report (input_scale: 7, param_scale: 7, scale_input_multiplier: 1) ------------->
+
++--------------+--------------+-----------+-------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error   | median_error | max_error | min_error   | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++--------------+--------------+-----------+-------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| -0.016861463 | 0.11621237   | 0.2452755 | -0.23459435 | 0.06943165     | 0.11621237       | 0.2452755     | 0.0010916591  | 0.00809319         | -0.0015856181      | 0.023366775            |
++--------------+--------------+-----------+-------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+low scale values (<8) may impact precision
+
+
+ <------------- Numerical Fidelity Report (input_scale: 7, param_scale: 7, scale_input_multiplier: 1) ------------->
+
++--------------+--------------+------------+------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error   | median_error | max_error  | min_error  | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++--------------+--------------+------------+------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| 0.0014540339 | 0.12746763   | 0.28581905 | -0.3218956 | 0.09658928     | 0.12746763       | 0.3218956     | 0.00079250336 | 0.014819597        | -0.07323261        | 0.09667819             |
++--------------+--------------+------------+------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+low scale values (<8) may impact precision
+
+
+ <------------- Numerical Fidelity Report (input_scale: 7, param_scale: 7, scale_input_multiplier: 1) ------------->
+
++--------------+--------------+------------+-------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error   | median_error | max_error  | min_error   | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++--------------+--------------+------------+-------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| -0.055820793 | 0.0000910759 | 0.23861694 | -0.35057735 | 0.104916535    | 0.0000910759     | 0.35057735    | 0.0000910759  | 0.018129671        | 0.006861104        | 0.04150666             |
++--------------+--------------+------------+-------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+low scale values (<8) may impact precision
+
+
+ <------------- Numerical Fidelity Report (input_scale: 7, param_scale: 7, scale_input_multiplier: 1) ------------->
+
++-------------+--------------+-----------+-------------+----------------+------------------+---------------+----------------+--------------------+--------------------+------------------------+
+| mean_error  | median_error | max_error | min_error   | mean_abs_error | median_abs_error | max_abs_error | min_abs_error  | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++-------------+--------------+-----------+-------------+----------------+------------------+---------------+----------------+--------------------+--------------------+------------------------+
+| 0.017549794 | 0.064884186  | 0.2582829 | -0.20344925 | 0.07617547     | 0.064884186      | 0.2582829     | 0.000061035156 | 0.008881358        | 0.045297705        | 0.073903605            |
++-------------+--------------+-----------+-------------+----------------+------------------+---------------+----------------+--------------------+--------------------+------------------------+
+
+
+low scale values (<8) may impact precision
+run_id: phase6_cnn_scaling-20261106T131353Z | sizes [1, 2, 4, 8] | step timeout 1800s | memory limit 20 GiB
+
+=== CNN k=1 ===
+  setup 4.8s | rows 47713 | logrows 16 | pk 575 MB | peak RSS 912 MB | valid True
+  fidelity on 100 test images: top-1 agreement 1.000, max |logit err| 3.45e-01, circuit accuracy 98.0% (FP32 98.0%)
+  3/3 proofs valid | prove median 3.6s
+  previous result for k=1 kept as replaced/cnn_k1.phase6_cnn_scaling-20261102T032944Z.json
+
+=== CNN k=2 ===
+  setup 9.0s | rows 92709 | logrows 17 | pk 1150 MB | peak RSS 2052 MB | valid True
+  fidelity on 100 test images: top-1 agreement 1.000, max |logit err| 3.50e-01, circuit accuracy 99.0% (FP32 99.0%)
+  3/3 proofs valid | prove median 7.0s
+  previous result for k=2 kept as replaced/cnn_k2.phase6_cnn_scaling-20261102T033050Z.json
+
+=== CNN k=4 ===
+  setup 16.9s | rows 189478 | logrows 18 | pk 2299 MB | peak RSS 4063 MB | valid True
+  fidelity on 100 test images: top-1 agreement 0.990, max |logit err| 4.47e-01, circuit accuracy 99.0% (FP32 100.0%)
+  3/3 proofs valid | prove median 13.7s
+  previous result for k=4 kept as replaced/cnn_k4.phase6_cnn_scaling-20261102T033050Z.json
+
+=== CNN k=8 ===
+  setup 33.2s | rows 409152 | logrows 19 | pk 4598 MB | peak RSS 8094 MB | valid True
+  fidelity on 100 test images: top-1 agreement 1.000, max |logit err| 3.64e-01, circuit accuracy 99.0% (FP32 99.0%)
+  3/3 proofs valid | prove median 27.5s
+  previous result for k=8 kept as replaced/cnn_k8.phase6_cnn_scaling-20261102T093437Z.json
+
+=== Summary (all recorded sizes) ===
+# Phase 6: CNN scaling with EZKL
+
+| k | parameters | FP32 test acc | status | circuit rows | logrows | setup s | pk MB | prove s | verify ms | proof KB | peak RSS MB | top-1 agreement | circuit acc (n rows) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 540 | 94.53% | ok | 47713 | 16 | 4.8 | 575 | 3.57 | 45.7 | 134.7 | 1651 | 1.000 | 98.0% (100) |
+| 2 | 1106 | 96.69% | ok | 92709 | 17 | 9.0 | 1150 | 6.99 | 77.4 | 134.7 | 2968 | 1.000 | 99.0% (100) |
+| 4 | 2346 | 98.11% | ok | 189478 | 18 | 16.9 | 2299 | 13.74 | 148.0 | 134.6 | 6098 | 0.990 | 99.0% (100) |
+| 8 | 5258 | 98.43% | ok | 409152 | 19 | 33.2 | 4598 | 27.49 | 304.0 | 134.7 | 11836 | 1.000 | 99.0% (100) |
+| 16 | 12810 | 98.77% | **killed (memory limit or out-of-memory) at prove (image 0)** | | | | | | | | 19040 | | |
+
+Largest size proven: k=8. First failure: k=16 (killed (memory limit or out-of-memory) at prove (image 0)).
+
+Source run per size:
+- k=1: phase6_cnn_scaling-20261106T131353Z
+- k=2: phase6_cnn_scaling-20261106T131353Z
+- k=4: phase6_cnn_scaling-20261106T131353Z
+- k=8: phase6_cnn_scaling-20261106T131353Z
+- k=16: phase6_cnn_scaling-20261102T093437Z
+

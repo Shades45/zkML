@@ -52,20 +52,20 @@ and the runs named below. Documentation pages are not versioned; re-check them a
 | private | no binding value in the public inputs | Phase 3 (not tested against substitution) |
 | polycommit | a commitment is carried in the proof; how a verifier checks it is UNVERIFIED | Phase 3 |
 
-### Visibility modes: cost and what the verifier can read (run phase3_visibility-20261029T104835Z, logistic regression, scale 13)
+### Visibility modes: cost and what the verifier can read (run phase3_visibility-20261106T120321Z, AC power, logistic regression, scale 13)
 
 | mode | input | weights | output | verifier can read | circuit rows | prove s (median) | verify ms (median) | proof KB | pk MB | valid |
 |---|---|---|---|---|---|---|---|---|---|---|
-| baseline_public | public | fixed | public | inputs (45), output (1) | 282 | 0.89 | 18.5 | 23.7 | 138 | 5/5 |
-| private_input | private | fixed | public | output (1) | 282 | 0.88 | 18.7 | 17.4 | 138 | 5/5 |
-| hashed_input | hashed/public | fixed | public | hash of inputs, output | 1847 | 1.50 | 26.9 | 21.8 | 329 | 5/5 |
-| private_weights | public | private | public | inputs (45), output | 282 | 0.95 | 19.4 | 23.7 | 138 | 5/5 |
-| hashed_weights | public | hashed/public | public | inputs (45), hash of weights, output | 1888 | 1.45 | 24.6 | 28.2 | 329 | 5/5 |
-| private_input_hashed_weights | private | hashed/public | public | hash of weights, output | 1888 | 1.42 | 24.1 | 21.8 | 329 | 5/5 |
-| polycommit_weights | public | polycommit | public | inputs (45), output, commitment in proof | 282 | 0.88 | 18.3 | 24.5 | 145 | 5/5 |
-| hashed_output_private_input | private | hashed/public | hashed/public | hash of weights, hash of outputs | 1931 | 1.44 | 25.5 | 21.8 | 329 | 5/5 |
+| baseline_public | public | fixed | public | inputs (45), output (1) | 282 | 0.87 | 18.0 | 23.8 | 138 | 5/5 |
+| private_input | private | fixed | public | output (1) | 282 | 0.85 | 17.4 | 17.4 | 138 | 5/5 |
+| hashed_input | hashed/public | fixed | public | hash of inputs, output | 1847 | 1.39 | 24.9 | 21.8 | 329 | 5/5 |
+| private_weights | public | private | public | inputs (45), output | 282 | 0.85 | 17.2 | 23.8 | 138 | 5/5 |
+| hashed_weights | public | hashed/public | public | inputs (45), hash of weights, output | 1888 | 1.40 | 24.7 | 28.2 | 329 | 5/5 |
+| private_input_hashed_weights | private | hashed/public | public | hash of weights, output | 1888 | 1.39 | 24.3 | 21.8 | 329 | 5/5 |
+| polycommit_weights | public | polycommit | public | inputs (45), output, commitment in proof | 282 | 0.88 | 19.1 | 24.4 | 145 | 5/5 |
+| hashed_output_private_input | private | hashed/public | hashed/public | hash of weights, hash of outputs | 1931 | 1.40 | 23.5 | 21.8 | 329 | 5/5 |
 
-Hashing adds about 35 circuit rows per hashed value. Timings are from one laptop on AC power (see the lab notebook).
+Hashing adds about 35 circuit rows per hashed value. Timings are from one laptop; every row of this run was on AC power (the guard checks power during each step since 2026-11-04).
 
 ### Leakage toward the verifier (observed 2026-11-05, run phase8_leakage-20261105T024418Z)
 
