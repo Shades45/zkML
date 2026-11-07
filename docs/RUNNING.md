@@ -47,7 +47,7 @@ The memory guard uses `systemd-run --user`; start jobs from a normal desktop ter
 
 ## Reproducing everything from scratch (in this order)
 
-`adult-prepare`, `adult-train`, `adult-export`, `baseline`, `visibility`, `security`, `sweep`, `analysis`, `flips`, `mnist-train`, `cnn-scaling`,
+`adult-prepare`, `adult-train`, `adult-export`, `baseline`, `visibility`, `security`, `sweep`, `analysis`, `flips`, `mnist-train`, `cnn-scaling`, `leakage`,
 then `tests`. Run timing-sensitive steps (`baseline`, `visibility`, `sweep`, `cnn-scaling`) from a plain terminal with other programs closed
 and the charger connected: swap growth or battery power during a run makes the measurement invalid by design (the guard records both;
 a k=8 CNN run on battery was about 1.5x slower). Every new `results.csv` row ends its `notes` with `power=AC|battery|unknown`.
@@ -65,18 +65,29 @@ Run the demo once before the meeting so the SRS is cached and nothing downloads 
 
 ## Key findings (all on one laptop; EZKL 23.0.5)
 
+Timings below are from the AC-power re-run of 2026-11-06 (every row valid and marked `power=AC`); fidelity, flips and fairness were identical to the earlier runs.
+
 - **Models:** logistic regression 85.26% and MLP 85.79% test accuracy on UCI Adult (sex and race excluded from the inputs).
-- **Baseline:** 21/21 proofs valid; prove median 0.92 s, verify about 19 ms, proof about 23.7 KB; quantization changed no decision on 16,281 test rows (max logit error 5.25e-4).
-- **Visibility modes:** public, private and fixed settings cost nothing extra; hashing adds about 35 circuit rows per hashed value (about 1.6x proving time, 138 to 329 MB proving key, about 2.3x memory). Private weights give the verifier no model binding; hashed weights do.
+- **Baseline:** 21/21 proofs valid; prove median 0.84 s, verify about 18 ms, proof about 23.7 KB; quantization changed no decision on 16,281 test rows (max logit error 5.25e-4).
+- **Visibility modes:** public, private and fixed settings cost nothing extra; hashing adds about 35 circuit rows per hashed value (about 1.6x proving time: 0.87 to 1.39 s; 138 to 329 MB proving key; about 2.3x memory). Private weights give the verifier no model binding; hashed weights do.
 - **Security tests:** 11/11 tampering cases rejected by the verifier; 4/4 substitution cases rejected by verifier plus claim check. With hashed weights an honest proof of a different model verifies; only the public weight hash tells them apart, so a claim check on it is required. Some proof fields (`hex_proof`, `pretty_public_inputs`, `timestamp`) are not authenticated; claim checks must decode `instances`.
-- **Scale sweep (7 to 17):** no decision changes at scale 13 or higher. At low scales at most 0.21% of rows flip; the small demographic-parity shifts (-0.12 pp for sex) equal 13 of 10,860 male rows flipping. Cost is flat across scales.
-- **CNN scaling (MNIST, scale 7):** k = 1, 2, 4, 8 proven (47.7k to 409k circuit rows; prove 4.0 to 27.6 s; peak memory about 2.7x the proving key, 12 GB at k=8). k=16 (954k rows, 9.2 GB key) was killed at the 20 GiB cap.
+- **Scale sweep (7 to 17):** no decision changes at scale 13 or higher. At low scales at most 0.21% of rows flip; the small demographic-parity shifts (-0.12 pp for sex) equal 13 of 10,860 male rows flipping. Cost is flat across scales (prove 0.84-0.87 s logistic regression, 0.88-0.91 s MLP, on AC; the earlier runs had 30-40% slower settings from battery or background load).
+- **CNN scaling (MNIST, scale 7):** k = 1, 2, 4, 8, 16 proven (47.7k to 954k circuit rows; prove 3.6 to 57.8 s; verify 46 to 597 ms; proof 134.7 KB at every size;
+  peak memory about 2.6x the proving key: 11.8 GB at k=8, 23.8 GB at k=16). k=16 needs a 27 GiB cap (`configs/phase6_cnn_27g.yaml`); it was killed
+  under the original 20 GiB cap. k=32 was not attempted: the same pattern predicts about 48 GB, more than this laptop's 30 GiB of RAM (estimate).
+- **Leakage (Phase 8):** proofs are randomized and no private input or weight was found in the proof, `vk.key` or `settings.json` (positive control 10/10).
+  A hashed input was recovered from its public hash every time, using only `settings.json` and `ezkl.poseidon_hash` (4.8 ms per guess): hashing binds,
+  it does not hide guessable data. The public logit was unique for 68.3% of test rows.
 
 ## Limits and open points
 
 - One zkML framework. A second one is blocked on license review (JSTprove grants no use rights without written permission; DeepProve's license restricts modification and sharing and carries indemnity and revocation terms).
 - EZKL's own license for v23.0.5 still has to be confirmed from its repository. The SRS is downloaded from the EZKL host; its trusted-setup provenance is unverified. Upstream reports an audit of v21.0.0 only; we use v23.0.5.
-- Not tested: that hidden values stay hidden (zero-knowledge), the `private_weights` mode against substitution, how a polycommit value is checked, verification on a separate machine.
+- Zero-knowledge itself is not something tests can show: it is a property of the proof system (cite it). Phase 8 (`leakage`) only searches
+  for leaks: proof randomness, private values in the verifier's files (with a positive control), guessing a hashed input, and what the public
+  output reveals. Passing those tests means no leak was found, not that none exists.
+- Not tested: side channels (time or file size depending on private values), the `private_weights` mode against substitution, how a polycommit
+  value is checked, verification on a separate machine.
 - One dataset family (UCI Adult, MNIST), small models. Small race groups (n=135 and 159) give very wide intervals.
 
 ## Third-party software and data (cite with versions; exact versions are in `results/environment.json`)

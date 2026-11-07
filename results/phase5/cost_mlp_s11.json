@@ -4,43 +4,43 @@
   "ezkl_version": "23.0.5",
   "srs_mode": "download",
   "srs_sha256": "90807800a1c3b248a452e1732c45ee5099f38b737356f5542c0584ec9c3ebb45",
-  "run_id": "phase5_scale_sweep-20261030T120416Z",
+  "run_id": "phase5_scale_sweep-20261106T120748Z",
   "circuit_rows": 2771,
   "total_assignments": 5543,
   "logrows": 15,
-  "setup_s": 3.9889473600014753,
+  "setup_s": 2.147742456999822,
   "setup_stage_s": {
-    "gen_settings": 0.02325311800086638,
-    "calibrate_settings": 1.9669124649990408,
-    "compile_circuit": 0.0021339560007618275,
-    "srs": 0.8327932200008945,
-    "setup": 1.1638546009999118
+    "gen_settings": 0.016080196000075375,
+    "calibrate_settings": 1.2836126849997527,
+    "compile_circuit": 0.0015253820001817076,
+    "srs": 0.00515116799988391,
+    "setup": 0.8413730259999284
   },
-  "setup_peak_rss_mb": 160.9,
+  "setup_peak_rss_mb": 279.8,
   "pk_bytes": 138479371,
   "vk_bytes": 66823,
   "srs_bytes": 4194564,
   "proofs": 5,
   "valid_proofs": 5,
   "prove_s": {
-    "median": 1.2744,
-    "min": 1.2188,
-    "max": 1.3592
+    "median": 0.8765,
+    "min": 0.8463,
+    "max": 0.9005
   },
   "verify_s": {
-    "median": 0.0268,
-    "min": 0.0251,
-    "max": 0.0275
+    "median": 0.0188,
+    "min": 0.0179,
+    "max": 0.0196
   },
   "proof_bytes": {
-    "median": 23713.0,
-    "min": 23677.0,
-    "max": 23762.0
+    "median": 23682.0,
+    "min": 23674.0,
+    "max": 23783.0
   },
   "peak_rss_mb": {
-    "median": 387.4,
-    "min": 355.4,
-    "max": 397.1
+    "median": 281.5,
+    "min": 274.9,
+    "max": 289.0
   },
   "fidelity": {
     "n": 16281,

@@ -40,13 +40,15 @@ STEPS: dict[str, tuple[str, list[str], str, str, str]] = {
     "mnist-train": ("ml", ["models/mnist_cnn.py", "--sizes", "1", "2", "4", "8", "16"], "Phase 6: download MNIST, train CNNs k=1..16, export ONNX", "10-30 min", "network"),
     "cnn-scaling": ("ezkl", ["experiments/phase6_cnn_scaling.py"], "Phase 6: how large a CNN can EZKL prove? (stops at the first failure)", "30-90 min", "network (SRS), up to ~10 GB disk, AC power, close other programs"),
     "cnn-summary": ("ezkl", ["experiments/phase6_cnn_scaling.py", "--summary-only"], "Phase 6: rebuild cnn_summary.md from all recorded sizes (runs nothing)", "seconds", "cnn-scaling results"),
+    "leakage": ("ezkl", ["experiments/phase8_leakage.py"], "Phase 8: leak tests (proof randomness, private values in verifier files, hash guessing, output linkage)", "5-10 min", "network (SRS), Adult data + logreg"),
     "guard-selftest": ("ezkl", ["experiments/guard.py", "--selftest"], "Check that the memory guard really enforces its limit", "20 s", "desktop session (systemd --user)"),
 }
 
 TEST_GROUPS = {
-    "ml": ["tests/test_adult_data.py", "tests/test_metrics.py", "tests/test_guard.py", "tests/test_flips.py"],
+    "ml": ["tests/test_adult_data.py", "tests/test_metrics.py", "tests/test_guard.py", "tests/test_flips.py", "tests/test_run_project.py"],
     "ezkl": ["tests/test_phase2.py", "tests/test_ezkl_worker.py", "tests/test_phase3.py", "tests/test_security_helpers.py",
-             "tests/test_phase5.py", "tests/test_phase6_infra.py", "tests/test_phase6_cnn.py", "tests/test_power_and_summary.py"],
+             "tests/test_phase5.py", "tests/test_phase6_infra.py", "tests/test_phase6_cnn.py", "tests/test_power_and_summary.py",
+             "tests/test_phase8.py"],
 }
 
 # (label, path or glob relative to ROOT) used by `status`
@@ -60,6 +62,7 @@ ARTIFACTS = [
     ("Phase 5 flip report", "results/phase5/flips.md"),
     ("MNIST CNN models", "models/saved/mnist_cnn_k8.onnx"),
     ("Phase 6 CNN summary", "results/phase6/cnn_summary.md"),
+    ("Phase 8 leakage report", "results/phase8/leakage_report.md"),
     ("SRS cache", "artifacts/srs_cache/kzg*.srs"),
 ]
 
@@ -141,18 +144,36 @@ def run_tests() -> int:
 
 def show_headlines() -> None:
     print("\n== Headline results already on disk")
-    for label, rel in (("Scale sweep and fairness (Phase 5)", "results/phase5/summary.md"),
-                       ("CNN scaling limit (Phase 6)", "results/phase6/cnn_summary.md")):
+    for label, rel, stop in (("Scale sweep and fairness (Phase 5)", "results/phase5/summary.md", None),
+                             ("CNN scaling limit (Phase 6)", "results/phase6/cnn_summary.md", "Largest size proven")):
         p = ROOT / rel
         if p.exists():
             lines = [ln for ln in p.read_text().splitlines() if ln.strip()]
-            print(f"\n-- {label}: {rel} (first lines)")
-            print("\n".join(lines[:6]))
+            if stop:   # the whole table, up to and including the finding line
+                end = next((i for i, ln in enumerate(lines) if ln.startswith(stop)), len(lines) - 1)
+                lines = lines[: end + 1]
+            else:
+                lines = lines[:6]
+            print(f"\n-- {label}: {rel}" + ("" if stop else " (first lines)"))
+            print("\n".join(lines))
     reports = find("results/runs/phase4_security-*/security_report.md")
     if reports:
         head = [ln for ln in reports[-1].read_text().splitlines() if ln.startswith("- ")]
         print(f"\n-- Verification security (Phase 4): {reports[-1].relative_to(ROOT)}")
         print("\n".join(head))
+    leak = ROOT / "results/phase8/leakage_report.md"
+    if leak.exists():
+        lines = leak.read_text().splitlines()
+        start = lines.index("## Verdict") if "## Verdict" in lines else None
+        verdict = []
+        for ln in (lines[start + 1:] if start is not None else []):
+            if ln.startswith("## "):
+                break
+            if ln.startswith("- "):
+                verdict.append(ln)
+        bullets = [ln for ln in lines if ln.startswith("- (a)") or ln.startswith("- (b)")]
+        print(f"\n-- Leakage tests (Phase 8): results/phase8/leakage_report.md")
+        print("\n".join(verdict + bullets))
 
 
 def demo(extra: list[str]) -> int:

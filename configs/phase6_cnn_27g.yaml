@@ -1,0 +1,36 @@
+# Phase 6 (EZKL only for now): how large a CNN can EZKL prove on this laptop? Change values here, not in code.
+dataset: mnist
+data:
+  raw_dir: data/mnist/raw
+  processed_dir: data/mnist/processed
+  val_fraction: 0.1
+cnn:
+  # CNN family: Conv(1,k,3x3)-ReLU-MaxPool(2) - Conv(k,2k,3x3)-ReLU-MaxPool(2) - Flatten - Linear(50k,10)
+  sizes: [1, 2, 4, 8, 16]          # k = channels of the first convolution; add 32 only if 16 succeeds
+  seed: 20261027
+  epochs: 15
+  patience: 3
+  batch_size: 128
+  lr: 0.001
+  onnx_opset: 18
+  onnx_check_rows: 200
+  onnx_atol: 1.0e-4
+  out_dir: models/saved
+ezkl:
+  scale: 7                          # input and parameter scale (EZKL default); fixed so the sizes are comparable
+  run_args:
+    input_visibility: public
+    output_visibility: public
+    param_visibility: fixed
+  calibration: {rows: 10, target: resources}
+  srs_mode: download                # download | insecure_local (TESTS ONLY)
+limits:
+  mem_gb: 27
+  enforce_limit: true
+  step_timeout_s: 1800              # any single step (setup, prove, verify, fidelity) is killed after this
+  stop_after_failure: true          # larger sizes are not attempted after a failure
+runs:
+  proofs_per_size: 3
+  fidelity_rows: 100                # rows of the MNIST test set evaluated through the circuit (witness only)
+output_dir: results/phase6
+artifacts_dir: artifacts/ezkl/cnn   # git-ignored

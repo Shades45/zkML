@@ -1,0 +1,43 @@
+== cnn-scaling (ezkl environment, about 30-90 min): Phase 6: how large a CNN can EZKL prove? (stops at the first failure)
+   $ /home/shady/Drives/diddy/zkML/.venv-ezkl/bin/python experiments/phase6_cnn_scaling.py --config configs/phase6_cnn_27g.yaml --sizes 16 --force
+
+
+
+ <------------- Numerical Fidelity Report (input_scale: 7, param_scale: 7, scale_input_multiplier: 1) ------------->
+
++--------------+--------------+------------+-------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| mean_error   | median_error | max_error  | min_error   | mean_abs_error | median_abs_error | max_abs_error | min_abs_error | mean_squared_error | mean_percent_error | mean_abs_percent_error |
++--------------+--------------+------------+-------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+| -0.032821745 | 0.01540947   | 0.21534371 | -0.28572273 | 0.08324857     | 0.01540947       | 0.28572273    | 0.0021522045  | 0.011035336        | 0.0000242804       | 0.024789663            |
++--------------+--------------+------------+-------------+----------------+------------------+---------------+---------------+--------------------+--------------------+------------------------+
+
+
+low scale values (<8) may impact precision
+run_id: phase6_cnn_scaling-20261106T132343Z | sizes [16] | step timeout 1800s | memory limit 27 GiB
+
+=== CNN k=16 ===
+  setup 68.8s | rows 953996 | logrows 20 | pk 9196 MB | peak RSS 16012 MB | valid True
+  fidelity on 100 test images: top-1 agreement 1.000, max |logit err| 3.30e-01, circuit accuracy 100.0% (FP32 100.0%)
+  3/3 proofs valid | prove median 57.8s
+  previous result for k=16 kept as replaced/cnn_k16.phase6_cnn_scaling-20261102T093437Z.json
+
+=== Summary (all recorded sizes) ===
+# Phase 6: CNN scaling with EZKL
+
+| k | parameters | FP32 test acc | status | circuit rows | logrows | setup s | pk MB | prove s | verify ms | proof KB | peak RSS MB | top-1 agreement | circuit acc (n rows) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 540 | 94.53% | ok | 47713 | 16 | 4.8 | 575 | 3.57 | 45.7 | 134.7 | 1651 | 1.000 | 98.0% (100) |
+| 2 | 1106 | 96.69% | ok | 92709 | 17 | 9.0 | 1150 | 6.99 | 77.4 | 134.7 | 2968 | 1.000 | 99.0% (100) |
+| 4 | 2346 | 98.11% | ok | 189478 | 18 | 16.9 | 2299 | 13.74 | 148.0 | 134.6 | 6098 | 0.990 | 99.0% (100) |
+| 8 | 5258 | 98.43% | ok | 409152 | 19 | 33.2 | 4598 | 27.49 | 304.0 | 134.7 | 11836 | 1.000 | 99.0% (100) |
+| 16 | 12810 | 98.77% | ok | 953996 | 20 | 68.8 | 9196 | 57.78 | 597.0 | 134.7 | 23762 | 1.000 | 100.0% (100) |
+
+Largest size proven: k=16. No failure within the sizes tried.
+
+Source run per size:
+- k=1: phase6_cnn_scaling-20261106T131353Z
+- k=2: phase6_cnn_scaling-20261106T131353Z
+- k=4: phase6_cnn_scaling-20261106T131353Z
+- k=8: phase6_cnn_scaling-20261106T131353Z
+- k=16: phase6_cnn_scaling-20261106T132343Z
+

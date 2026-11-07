@@ -1,0 +1,62 @@
+{
+  "k": 16,
+  "status": "killed (memory limit or out-of-memory)",
+  "failed_stage": "prove (image 0)",
+  "reasons": [
+    "nonzero exit code -9",
+    "killed with SIGKILL (memory limit or OOM suspected)"
+  ],
+  "error": "worker produced no result file (killed or crashed)",
+  "peak_rss_mb": 19040.5,
+  "wall_s": 42.802,
+  "parameters": 12810,
+  "fp32_test_accuracy": 0.9877,
+  "run_id": "phase6_cnn_scaling-20261102T093437Z",
+  "ezkl_version": "23.0.5",
+  "scale": 7,
+  "circuit_rows": 953996,
+  "total_assignments": 1907992,
+  "logrows": 20,
+  "setup_s": 67.68044282199992,
+  "setup_peak_rss_mb": 16013.9,
+  "pk_bytes": 9196406979,
+  "vk_bytes": 2491975,
+  "srs_sha256": "54ef75911da76d7a6b7ea341998aaf66cb06c679c53e0a88a4fe070dd3add963",
+  "settings_run_args": {
+    "input_scale": 7,
+    "param_scale": 7,
+    "rebase_scale": null,
+    "scale_rebase_multiplier": 1,
+    "lookup_range": [
+      0,
+      0
+    ],
+    "logrows": 20,
+    "num_inner_cols": 2,
+    "variables": [
+      [
+        "batch_size",
+        1
+      ]
+    ],
+    "input_visibility": "Public",
+    "output_visibility": "Public",
+    "param_visibility": "Fixed",
+    "rebase_frac_zero_constants": false,
+    "check_mode": "UNSAFE",
+    "decomp_base": 16384,
+    "decomp_legs": 2,
+    "bounded_log_lookup": false,
+    "ignore_range_check_inputs_outputs": false,
+    "epsilon": 2.220446049250313e-16,
+    "disable_freivalds": false
+  },
+  "fidelity": {
+    "max_abs_logit_err": 0.3302462100982666,
+    "mean_abs_logit_err": 0.07520041682943701,
+    "top1_agreement": 1.0,
+    "circuit_accuracy": 1.0,
+    "fp32_accuracy": 1.0,
+    "n": 100
+  }
+}
