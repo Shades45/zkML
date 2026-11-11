@@ -1,5 +1,5 @@
 {
-  "run_id": "phase8_leakage-20261105T024418Z",
+  "run_id": "phase8_leakage-20261111T075628Z",
   "ezkl_version": "23.0.5",
   "srs_mode": "download",
   "model": "models/saved/logreg.onnx",
@@ -703,7 +703,7 @@
     "dictionary_split": "test",
     "dictionary_rows": 16281,
     "distinct_dictionary_hashes": 14528,
-    "ms_per_hash": 4.771,
+    "ms_per_hash": 7.174,
     "targets": [
       {
         "row": 0,
@@ -726,7 +726,7 @@
               25
             ],
             "recovered": true,
-            "seconds": 0.354
+            "seconds": 0.524
           },
           "hours-per-week": {
             "true_value": 40,
@@ -736,7 +736,7 @@
               40
             ],
             "recovered": true,
-            "seconds": 0.473
+            "seconds": 0.692
           },
           "education-num": {
             "true_value": 7,
@@ -746,7 +746,7 @@
               7
             ],
             "recovered": true,
-            "seconds": 0.076
+            "seconds": 0.112
           }
         }
       },
@@ -771,7 +771,7 @@
               38
             ],
             "recovered": true,
-            "seconds": 0.355
+            "seconds": 0.525
           },
           "hours-per-week": {
             "true_value": 50,
@@ -781,7 +781,7 @@
               50
             ],
             "recovered": true,
-            "seconds": 0.473
+            "seconds": 0.694
           },
           "education-num": {
             "true_value": 9,
@@ -791,7 +791,7 @@
               9
             ],
             "recovered": true,
-            "seconds": 0.076
+            "seconds": 0.112
           }
         }
       },
@@ -816,7 +816,7 @@
               28
             ],
             "recovered": true,
-            "seconds": 0.353
+            "seconds": 0.522
           },
           "hours-per-week": {
             "true_value": 40,
@@ -826,7 +826,7 @@
               40
             ],
             "recovered": true,
-            "seconds": 0.473
+            "seconds": 0.693
           },
           "education-num": {
             "true_value": 12,
@@ -836,7 +836,7 @@
               12
             ],
             "recovered": true,
-            "seconds": 0.077
+            "seconds": 0.112
           }
         }
       },
@@ -861,7 +861,7 @@
               44
             ],
             "recovered": true,
-            "seconds": 0.356
+            "seconds": 0.52
           },
           "hours-per-week": {
             "true_value": 40,
@@ -871,7 +871,7 @@
               40
             ],
             "recovered": true,
-            "seconds": 0.473
+            "seconds": 0.692
           },
           "education-num": {
             "true_value": 10,
@@ -881,7 +881,7 @@
               10
             ],
             "recovered": true,
-            "seconds": 0.076
+            "seconds": 0.123
           }
         }
       },
@@ -909,7 +909,7 @@
               18
             ],
             "recovered": true,
-            "seconds": 0.355
+            "seconds": 0.522
           },
           "hours-per-week": {
             "true_value": 30,
@@ -919,7 +919,7 @@
               30
             ],
             "recovered": true,
-            "seconds": 0.473
+            "seconds": 0.722
           },
           "education-num": {
             "true_value": 10,
@@ -929,7 +929,7 @@
               10
             ],
             "recovered": true,
-            "seconds": 0.076
+            "seconds": 0.112
           }
         }
       }

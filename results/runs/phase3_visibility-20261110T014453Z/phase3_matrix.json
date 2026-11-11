@@ -1,0 +1,739 @@
+[
+  {
+    "mode": {
+      "name": "baseline_public",
+      "input": "public",
+      "output": "public",
+      "params": "fixed"
+    },
+    "exposure": "inputs (45 values); outputs (1)",
+    "public_summary": {
+      "rescaled_inputs": 45,
+      "inputs": 45,
+      "processed_inputs": 0,
+      "processed_params": 0,
+      "processed_outputs": 0,
+      "rescaled_outputs": 1,
+      "outputs": 1
+    },
+    "settings_run_args": {
+      "input_scale": 13,
+      "param_scale": 13,
+      "rebase_scale": null,
+      "scale_rebase_multiplier": 1,
+      "lookup_range": [
+        0,
+        0
+      ],
+      "logrows": 15,
+      "num_inner_cols": 2,
+      "variables": [
+        [
+          "batch_size",
+          1
+        ]
+      ],
+      "input_visibility": "Public",
+      "output_visibility": "Public",
+      "param_visibility": "Fixed",
+      "rebase_frac_zero_constants": false,
+      "check_mode": "UNSAFE",
+      "decomp_base": 16384,
+      "decomp_legs": 2,
+      "bounded_log_lookup": false,
+      "ignore_range_check_inputs_outputs": false,
+      "epsilon": 2.220446049250313e-16,
+      "disable_freivalds": false
+    },
+    "circuit_rows": 282,
+    "setup_s": 1.1531039649994455,
+    "setup_stage_s": {
+      "gen_settings": 0.007439370999691164,
+      "calibrate_settings": 0.23384560599970428,
+      "compile_circuit": 0.0008044320002227323,
+      "srs": 0.007165591000102722,
+      "setup": 0.9038489649997246
+    },
+    "pk_bytes": 138479371,
+    "vk_bytes": 66823,
+    "srs_bytes": 4194564,
+    "srs_sha256": "90807800a1c3b248a452e1732c45ee5099f38b737356f5542c0584ec9c3ebb45",
+    "fidelity": {
+      "max_abs": 0.00037789344787597656,
+      "mean_abs": 0.0001219530701637268,
+      "top1": 1.0
+    },
+    "cost": {
+      "prove": {
+        "median": 0.844,
+        "min": 0.8287,
+        "max": 0.857
+      },
+      "verify": {
+        "median": 0.0188,
+        "min": 0.0175,
+        "max": 0.02
+      },
+      "proof_bytes": {
+        "median": 23775.0,
+        "min": 23750.0,
+        "max": 23816.0
+      },
+      "peak_rss_mb": {
+        "median": 280.3,
+        "min": 277.7,
+        "max": 286.1
+      }
+    },
+    "proofs": 5,
+    "valid_proofs": 5
+  },
+  {
+    "mode": {
+      "name": "private_input",
+      "input": "private",
+      "output": "public",
+      "params": "fixed"
+    },
+    "exposure": "outputs (1)",
+    "public_summary": {
+      "rescaled_inputs": 0,
+      "inputs": 0,
+      "processed_inputs": 0,
+      "processed_params": 0,
+      "processed_outputs": 0,
+      "rescaled_outputs": 1,
+      "outputs": 1
+    },
+    "settings_run_args": {
+      "input_scale": 13,
+      "param_scale": 13,
+      "rebase_scale": null,
+      "scale_rebase_multiplier": 1,
+      "lookup_range": [
+        0,
+        0
+      ],
+      "logrows": 15,
+      "num_inner_cols": 2,
+      "variables": [
+        [
+          "batch_size",
+          1
+        ]
+      ],
+      "input_visibility": "Private",
+      "output_visibility": "Public",
+      "param_visibility": "Fixed",
+      "rebase_frac_zero_constants": false,
+      "check_mode": "UNSAFE",
+      "decomp_base": 16384,
+      "decomp_legs": 2,
+      "bounded_log_lookup": false,
+      "ignore_range_check_inputs_outputs": false,
+      "epsilon": 2.220446049250313e-16,
+      "disable_freivalds": false
+    },
+    "circuit_rows": 282,
+    "setup_s": 0.9787146799999391,
+    "setup_stage_s": {
+      "gen_settings": 0.006671614999959274,
+      "calibrate_settings": 0.185276918999989,
+      "compile_circuit": 0.0005405400002018723,
+      "srs": 0.005529173000013543,
+      "setup": 0.7806964329997754
+    },
+    "pk_bytes": 138479371,
+    "vk_bytes": 66823,
+    "srs_bytes": 4194564,
+    "srs_sha256": "90807800a1c3b248a452e1732c45ee5099f38b737356f5542c0584ec9c3ebb45",
+    "fidelity": {
+      "max_abs": 0.00037789344787597656,
+      "mean_abs": 0.0001219530701637268,
+      "top1": 1.0
+    },
+    "cost": {
+      "prove": {
+        "median": 0.8496,
+        "min": 0.817,
+        "max": 0.86
+      },
+      "verify": {
+        "median": 0.0177,
+        "min": 0.0166,
+        "max": 0.0203
+      },
+      "proof_bytes": {
+        "median": 17381.0,
+        "min": 17337.0,
+        "max": 17431.0
+      },
+      "peak_rss_mb": {
+        "median": 282.7,
+        "min": 274.4,
+        "max": 305.4
+      }
+    },
+    "proofs": 5,
+    "valid_proofs": 5
+  },
+  {
+    "mode": {
+      "name": "hashed_input",
+      "input": "hashed/public",
+      "output": "public",
+      "params": "fixed"
+    },
+    "exposure": "hash of inputs; outputs (1)",
+    "public_summary": {
+      "rescaled_inputs": 0,
+      "inputs": 0,
+      "processed_inputs": 1,
+      "processed_params": 0,
+      "processed_outputs": 0,
+      "rescaled_outputs": 1,
+      "outputs": 1
+    },
+    "settings_run_args": {
+      "input_scale": 13,
+      "param_scale": 13,
+      "rebase_scale": null,
+      "scale_rebase_multiplier": 1,
+      "lookup_range": [
+        0,
+        0
+      ],
+      "logrows": 15,
+      "num_inner_cols": 2,
+      "variables": [
+        [
+          "batch_size",
+          1
+        ]
+      ],
+      "input_visibility": {
+        "Hashed": {
+          "hash_is_public": true,
+          "outlets": []
+        }
+      },
+      "output_visibility": "Public",
+      "param_visibility": "Fixed",
+      "rebase_frac_zero_constants": false,
+      "check_mode": "UNSAFE",
+      "decomp_base": 16384,
+      "decomp_legs": 2,
+      "bounded_log_lookup": false,
+      "ignore_range_check_inputs_outputs": false,
+      "epsilon": 2.220446049250313e-16,
+      "disable_freivalds": false
+    },
+    "circuit_rows": 1847,
+    "setup_s": 2.8005491950007126,
+    "setup_stage_s": {
+      "gen_settings": 0.005682476999936625,
+      "calibrate_settings": 1.3320530250002776,
+      "compile_circuit": 0.0010120410001945856,
+      "srs": 0.0099285660003261,
+      "setup": 1.4518730859999778
+    },
+    "pk_bytes": 329333283,
+    "vk_bytes": 79687,
+    "srs_bytes": 4194564,
+    "srs_sha256": "90807800a1c3b248a452e1732c45ee5099f38b737356f5542c0584ec9c3ebb45",
+    "fidelity": {
+      "max_abs": 0.00037789344787597656,
+      "mean_abs": 0.0001219530701637268,
+      "top1": 1.0
+    },
+    "cost": {
+      "prove": {
+        "median": 1.401,
+        "min": 1.3898,
+        "max": 1.4746
+      },
+      "verify": {
+        "median": 0.027,
+        "min": 0.0253,
+        "max": 0.0273
+      },
+      "proof_bytes": {
+        "median": 21810.0,
+        "min": 21744.0,
+        "max": 21837.0
+      },
+      "peak_rss_mb": {
+        "median": 651.9,
+        "min": 641.4,
+        "max": 693.3
+      }
+    },
+    "proofs": 5,
+    "valid_proofs": 5
+  },
+  {
+    "mode": {
+      "name": "private_weights",
+      "input": "public",
+      "output": "public",
+      "params": "private"
+    },
+    "exposure": "inputs (45 values); outputs (1)",
+    "public_summary": {
+      "rescaled_inputs": 45,
+      "inputs": 45,
+      "processed_inputs": 0,
+      "processed_params": 0,
+      "processed_outputs": 0,
+      "rescaled_outputs": 1,
+      "outputs": 1
+    },
+    "settings_run_args": {
+      "input_scale": 13,
+      "param_scale": 13,
+      "rebase_scale": null,
+      "scale_rebase_multiplier": 1,
+      "lookup_range": [
+        0,
+        0
+      ],
+      "logrows": 15,
+      "num_inner_cols": 2,
+      "variables": [
+        [
+          "batch_size",
+          1
+        ]
+      ],
+      "input_visibility": "Public",
+      "output_visibility": "Public",
+      "param_visibility": "Private",
+      "rebase_frac_zero_constants": false,
+      "check_mode": "UNSAFE",
+      "decomp_base": 16384,
+      "decomp_legs": 2,
+      "bounded_log_lookup": false,
+      "ignore_range_check_inputs_outputs": false,
+      "epsilon": 2.220446049250313e-16,
+      "disable_freivalds": false
+    },
+    "circuit_rows": 282,
+    "setup_s": 1.0289896849999423,
+    "setup_stage_s": {
+      "gen_settings": 0.005604510000011942,
+      "calibrate_settings": 0.2101879500000905,
+      "compile_circuit": 0.0005158670001037535,
+      "srs": 0.005596268999852327,
+      "setup": 0.8070850889998837
+    },
+    "pk_bytes": 138479371,
+    "vk_bytes": 66823,
+    "srs_bytes": 4194564,
+    "srs_sha256": "90807800a1c3b248a452e1732c45ee5099f38b737356f5542c0584ec9c3ebb45",
+    "fidelity": {
+      "max_abs": 0.00037789344787597656,
+      "mean_abs": 0.0001219530701637268,
+      "top1": 1.0
+    },
+    "cost": {
+      "prove": {
+        "median": 0.8502,
+        "min": 0.8122,
+        "max": 0.8942
+      },
+      "verify": {
+        "median": 0.0191,
+        "min": 0.0178,
+        "max": 0.021
+      },
+      "proof_bytes": {
+        "median": 23749.0,
+        "min": 23732.0,
+        "max": 23775.0
+      },
+      "peak_rss_mb": {
+        "median": 284.6,
+        "min": 273.1,
+        "max": 319.0
+      }
+    },
+    "proofs": 5,
+    "valid_proofs": 5
+  },
+  {
+    "mode": {
+      "name": "hashed_weights",
+      "input": "public",
+      "output": "public",
+      "params": "hashed/public"
+    },
+    "exposure": "inputs (45 values); hash of weights; outputs (1)",
+    "public_summary": {
+      "rescaled_inputs": 45,
+      "inputs": 45,
+      "processed_inputs": 0,
+      "processed_params": 1,
+      "processed_outputs": 0,
+      "rescaled_outputs": 1,
+      "outputs": 1
+    },
+    "settings_run_args": {
+      "input_scale": 13,
+      "param_scale": 13,
+      "rebase_scale": null,
+      "scale_rebase_multiplier": 1,
+      "lookup_range": [
+        0,
+        0
+      ],
+      "logrows": 15,
+      "num_inner_cols": 2,
+      "variables": [
+        [
+          "batch_size",
+          1
+        ]
+      ],
+      "input_visibility": "Public",
+      "output_visibility": "Public",
+      "param_visibility": {
+        "Hashed": {
+          "hash_is_public": true,
+          "outlets": []
+        }
+      },
+      "rebase_frac_zero_constants": false,
+      "check_mode": "UNSAFE",
+      "decomp_base": 16384,
+      "decomp_legs": 2,
+      "bounded_log_lookup": false,
+      "ignore_range_check_inputs_outputs": false,
+      "epsilon": 2.220446049250313e-16,
+      "disable_freivalds": false
+    },
+    "circuit_rows": 1888,
+    "setup_s": 2.882535516000189,
+    "setup_stage_s": {
+      "gen_settings": 0.005141744999946241,
+      "calibrate_settings": 1.374983928000347,
+      "compile_circuit": 0.0013231779998932325,
+      "srs": 0.00856620100012151,
+      "setup": 1.492520463999881
+    },
+    "pk_bytes": 329333283,
+    "vk_bytes": 79687,
+    "srs_bytes": 4194564,
+    "srs_sha256": "90807800a1c3b248a452e1732c45ee5099f38b737356f5542c0584ec9c3ebb45",
+    "fidelity": {
+      "max_abs": 0.00037789344787597656,
+      "mean_abs": 0.0001219530701637268,
+      "top1": 1.0
+    },
+    "cost": {
+      "prove": {
+        "median": 1.4064,
+        "min": 1.357,
+        "max": 1.4541
+      },
+      "verify": {
+        "median": 0.0276,
+        "min": 0.0234,
+        "max": 0.0304
+      },
+      "proof_bytes": {
+        "median": 28189.0,
+        "min": 28152.0,
+        "max": 28221.0
+      },
+      "peak_rss_mb": {
+        "median": 644.8,
+        "min": 643.5,
+        "max": 658.6
+      }
+    },
+    "proofs": 5,
+    "valid_proofs": 5
+  },
+  {
+    "mode": {
+      "name": "private_input_hashed_weights",
+      "input": "private",
+      "output": "public",
+      "params": "hashed/public"
+    },
+    "exposure": "hash of weights; outputs (1)",
+    "public_summary": {
+      "rescaled_inputs": 0,
+      "inputs": 0,
+      "processed_inputs": 0,
+      "processed_params": 1,
+      "processed_outputs": 0,
+      "rescaled_outputs": 1,
+      "outputs": 1
+    },
+    "settings_run_args": {
+      "input_scale": 13,
+      "param_scale": 13,
+      "rebase_scale": null,
+      "scale_rebase_multiplier": 1,
+      "lookup_range": [
+        0,
+        0
+      ],
+      "logrows": 15,
+      "num_inner_cols": 2,
+      "variables": [
+        [
+          "batch_size",
+          1
+        ]
+      ],
+      "input_visibility": "Private",
+      "output_visibility": "Public",
+      "param_visibility": {
+        "Hashed": {
+          "hash_is_public": true,
+          "outlets": []
+        }
+      },
+      "rebase_frac_zero_constants": false,
+      "check_mode": "UNSAFE",
+      "decomp_base": 16384,
+      "decomp_legs": 2,
+      "bounded_log_lookup": false,
+      "ignore_range_check_inputs_outputs": false,
+      "epsilon": 2.220446049250313e-16,
+      "disable_freivalds": false
+    },
+    "circuit_rows": 1888,
+    "setup_s": 2.9348666919995594,
+    "setup_stage_s": {
+      "gen_settings": 0.005233577999661065,
+      "calibrate_settings": 1.3934232339997834,
+      "compile_circuit": 0.0009192069996970531,
+      "srs": 0.009906860000228335,
+      "setup": 1.5253838130001895
+    },
+    "pk_bytes": 329333283,
+    "vk_bytes": 79687,
+    "srs_bytes": 4194564,
+    "srs_sha256": "90807800a1c3b248a452e1732c45ee5099f38b737356f5542c0584ec9c3ebb45",
+    "fidelity": {
+      "max_abs": 0.00037789344787597656,
+      "mean_abs": 0.0001219530701637268,
+      "top1": 1.0
+    },
+    "cost": {
+      "prove": {
+        "median": 1.4616,
+        "min": 1.4326,
+        "max": 1.5557
+      },
+      "verify": {
+        "median": 0.0258,
+        "min": 0.0244,
+        "max": 0.0286
+      },
+      "proof_bytes": {
+        "median": 21871.0,
+        "min": 21794.0,
+        "max": 21875.0
+      },
+      "peak_rss_mb": {
+        "median": 655.6,
+        "min": 648.4,
+        "max": 825.6
+      }
+    },
+    "proofs": 5,
+    "valid_proofs": 5
+  },
+  {
+    "mode": {
+      "name": "polycommit_weights",
+      "input": "public",
+      "output": "public",
+      "params": "polycommit"
+    },
+    "exposure": "inputs (45 values); outputs (1); weight commitment carried in the proof (how to check it: UNVERIFIED)",
+    "public_summary": {
+      "rescaled_inputs": 45,
+      "inputs": 45,
+      "processed_inputs": 0,
+      "processed_params": 0,
+      "processed_outputs": 0,
+      "rescaled_outputs": 1,
+      "outputs": 1
+    },
+    "settings_run_args": {
+      "input_scale": 13,
+      "param_scale": 13,
+      "rebase_scale": null,
+      "scale_rebase_multiplier": 1,
+      "lookup_range": [
+        0,
+        0
+      ],
+      "logrows": 15,
+      "num_inner_cols": 2,
+      "variables": [
+        [
+          "batch_size",
+          1
+        ]
+      ],
+      "input_visibility": "Public",
+      "output_visibility": "Public",
+      "param_visibility": "KZGCommit",
+      "rebase_frac_zero_constants": false,
+      "check_mode": "UNSAFE",
+      "decomp_base": 16384,
+      "decomp_legs": 2,
+      "bounded_log_lookup": false,
+      "ignore_range_check_inputs_outputs": false,
+      "epsilon": 2.220446049250313e-16,
+      "disable_freivalds": false
+    },
+    "circuit_rows": 282,
+    "setup_s": 1.0052365810001902,
+    "setup_stage_s": {
+      "gen_settings": 0.004174429000158852,
+      "calibrate_settings": 0.1842674370000168,
+      "compile_circuit": 0.0005500239999491896,
+      "srs": 0.005128993000198534,
+      "setup": 0.8111156979998668
+    },
+    "pk_bytes": 144770915,
+    "vk_bytes": 66887,
+    "srs_bytes": 4194564,
+    "srs_sha256": "90807800a1c3b248a452e1732c45ee5099f38b737356f5542c0584ec9c3ebb45",
+    "fidelity": {
+      "max_abs": 0.00037789344787597656,
+      "mean_abs": 0.0001219530701637268,
+      "top1": 1.0
+    },
+    "cost": {
+      "prove": {
+        "median": 0.8443,
+        "min": 0.8237,
+        "max": 0.861
+      },
+      "verify": {
+        "median": 0.0188,
+        "min": 0.0173,
+        "max": 0.0209
+      },
+      "proof_bytes": {
+        "median": 24457.0,
+        "min": 24447.0,
+        "max": 24511.0
+      },
+      "peak_rss_mb": {
+        "median": 294.2,
+        "min": 284.8,
+        "max": 333.2
+      }
+    },
+    "proofs": 5,
+    "valid_proofs": 5
+  },
+  {
+    "mode": {
+      "name": "hashed_output_private_input",
+      "input": "private",
+      "output": "hashed/public",
+      "params": "hashed/public"
+    },
+    "exposure": "hash of weights; hash of outputs",
+    "public_summary": {
+      "rescaled_inputs": 0,
+      "inputs": 0,
+      "processed_inputs": 0,
+      "processed_params": 1,
+      "processed_outputs": 1,
+      "rescaled_outputs": 0,
+      "outputs": 0
+    },
+    "settings_run_args": {
+      "input_scale": 13,
+      "param_scale": 13,
+      "rebase_scale": null,
+      "scale_rebase_multiplier": 10,
+      "lookup_range": [
+        0,
+        0
+      ],
+      "logrows": 15,
+      "num_inner_cols": 2,
+      "variables": [
+        [
+          "batch_size",
+          1
+        ]
+      ],
+      "input_visibility": "Private",
+      "output_visibility": {
+        "Hashed": {
+          "hash_is_public": true,
+          "outlets": []
+        }
+      },
+      "param_visibility": {
+        "Hashed": {
+          "hash_is_public": true,
+          "outlets": []
+        }
+      },
+      "rebase_frac_zero_constants": false,
+      "check_mode": "UNSAFE",
+      "decomp_base": 16384,
+      "decomp_legs": 2,
+      "bounded_log_lookup": false,
+      "ignore_range_check_inputs_outputs": false,
+      "epsilon": 2.220446049250313e-16,
+      "disable_freivalds": false
+    },
+    "circuit_rows": 1931,
+    "setup_s": 3.6538690200009114,
+    "setup_stage_s": {
+      "gen_settings": 0.004968893000295793,
+      "calibrate_settings": 2.122451206000278,
+      "compile_circuit": 0.0006184950002534606,
+      "srs": 0.00490599500017197,
+      "setup": 1.5209244309999121
+    },
+    "pk_bytes": 329333283,
+    "vk_bytes": 79687,
+    "srs_bytes": 4194564,
+    "srs_sha256": "90807800a1c3b248a452e1732c45ee5099f38b737356f5542c0584ec9c3ebb45",
+    "fidelity": {
+      "max_abs": 0.00038023293018341064,
+      "mean_abs": 9.058700501918792e-05,
+      "top1": 1.0
+    },
+    "cost": {
+      "prove": {
+        "median": 1.3967,
+        "min": 1.3502,
+        "max": 1.4372
+      },
+      "verify": {
+        "median": 0.0243,
+        "min": 0.0233,
+        "max": 0.0251
+      },
+      "proof_bytes": {
+        "median": 21806.0,
+        "min": 21759.0,
+        "max": 21814.0
+      },
+      "peak_rss_mb": {
+        "median": 655.2,
+        "min": 652.9,
+        "max": 699.9
+      }
+    },
+    "proofs": 5,
+    "valid_proofs": 5
+  }
+]
