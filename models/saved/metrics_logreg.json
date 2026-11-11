@@ -1,6 +1,6 @@
 {
   "model": "logreg",
-  "run_id": "train-20261027T073356Z",
+  "run_id": "train-20261110T012119Z",
   "seed": 20261027,
   "feature_count": 45,
   "hidden": [],

@@ -1,4 +1,4 @@
-# Phase 8: leakage tests (phase8_leakage-20261105T024418Z, ezkl 23.0.5)
+# Phase 8: leakage tests (phase8_leakage-20261111T075628Z, ezkl 23.0.5)
 
 SRS mode: download. Model: models/saved/logreg.onnx. These tests can find leaks; they cannot prove zero-knowledge.
 
@@ -25,7 +25,7 @@ Inputs: encoding check against the witness: True. Weights: quantization cross-ch
 
 ## T3 guessing a hashed input (attacker uses only settings.json and ezkl.poseidon_hash)
 
-Attacker model check (recomputed hash equals the proof's public hash): True. 4.771 ms per guess.
+Attacker model check (recomputed hash equals the proof's public hash): True. 7.174 ms per guess.
 
 - (a) dictionary of 16281 'test' rows (14528 distinct hashes): input recovered for **5/5** target rows.
 - (b) one unknown feature `age` (74 guesses each): recovered for **5/5** (true value in guessed range for 5)
