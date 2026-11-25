@@ -1,0 +1,21 @@
+Test case,Group,Verifier accepts,Claim check passes,Accepted overall,Result,Rejection reason
+"Honest proof, hashed weights",Honest (must be accepted),yes,yes,yes,as expected,
+"Honest proof, fixed weights",Honest (must be accepted),yes,yes,yes,as expected,
+Change the output value,Tampering (verifier must reject),no,no,no,as expected,cryptographic (constraint system not satisfied)
+Change one input value,Tampering (verifier must reject),no,no,no,as expected,cryptographic (constraint system not satisfied)
+Flip one byte of the proof,Tampering (verifier must reject),no,yes,no,as expected,malformed proof (transcript error)
+Cut the proof short,Tampering (verifier must reject),no,yes,no,as expected,other (*)
+Swap in another model's weight hash,Tampering (verifier must reject),no,no,no,as expected,cryptographic (constraint system not satisfied)
+Replace the weight hash with junk,Tampering (verifier must reject),no,no,no,as expected,cryptographic (constraint system not satisfied)
+Verify with another circuit's key,Tampering (verifier must reject),no,no,no,as expected,cryptographic (constraint system not satisfied)
+Verify with another model's key (fixed weights),Tampering (verifier must reject),no,no,no,as expected,cryptographic (constraint system not satisfied)
+Old proof against a re-quantized circuit,Tampering (verifier must reject),no,no,no,as expected,cryptographic (constraint system not satisfied)
+Another model's proof (fixed weights),Tampering (verifier must reject),no,no,no,as expected,cryptographic (constraint system not satisfied)
+Reuse a proof for another input,Tampering (verifier must reject),no,no,no,as expected,cryptographic (constraint system not satisfied)
+Honest proof of another model (hashed weights),Substitution (claim check must reject),yes,no,no,as expected,
+"Another model, same circuit settings (hashed weights)",Substitution (claim check must reject),yes,no,no,as expected,
+Claim a different input than proved,Substitution (claim check must reject),yes,no,no,as expected,
+Claim a different output than proved,Substitution (claim check must reject),yes,no,no,as expected,
+Edit the hex_proof copy (not checked),Informational,yes,yes,yes,info,
+Edit pretty_public_inputs (not checked),Informational,yes,yes,yes,info,
+Trusting pretty fields instead of instances,Informational,yes,no,no,info,

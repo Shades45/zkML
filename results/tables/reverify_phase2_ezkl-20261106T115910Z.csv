@@ -1,0 +1,22 @@
+Proof,Test row,Re-verified now,Input in proof = saved test row,Public output (logit),Predicted class,results.csv valid,results.csv logit error,Proof SHA-256 (first 16)
+sample_10226,10226,ACCEPTED,yes (45 values),-8.2739,<=50K,True,5.6e-05,b961810710123e95
+sample_10315,10315,ACCEPTED,yes (45 values),-2.6355,<=50K,True,1.9e-04,f88184429112c1e4
+sample_11564,11564,ACCEPTED,yes (45 values),-4.8481,<=50K,True,1.6e-04,6b878229f26321da
+sample_11861,11861,ACCEPTED,yes (45 values),-1.9258,<=50K,True,2.4e-04,8c448d566a08668a
+sample_11958,11958,ACCEPTED,yes (45 values),+0.4653,>50K,True,3.8e-05,593d18a75e18e913
+sample_145,145,ACCEPTED,yes (45 values),-3.1376,<=50K,True,1.3e-04,478e05d61d55737d
+sample_15032,15032,ACCEPTED,yes (45 values),-0.6008,<=50K,True,2.1e-04,3e59efb570fde733
+sample_15651,15651,ACCEPTED,yes (45 values),+1.7014,>50K,True,1.9e-04,7e0e6bcd50ab5e70
+sample_16053,16053,ACCEPTED,yes (45 values),-4.6871,<=50K,True,5.1e-05,b6ae0e7e9e371ae0
+sample_2309,2309,ACCEPTED,yes (45 values),-0.6855,<=50K,True,1.0e-04,e5093ea6723ff7f6
+sample_3312,3312,ACCEPTED,yes (45 values),-1.5364,<=50K,True,1.7e-04,37d5e88d855e88ec
+sample_3544,3544,ACCEPTED,yes (45 values),-2.1229,<=50K,True,6.4e-05,fc0e5c1718e494fb
+sample_3705,3705,ACCEPTED,yes (45 values),-4.5782,<=50K,True,6.5e-05,c480251dd6ad47aa
+sample_4561,4561,ACCEPTED,yes (45 values),-1.4513,<=50K,True,4.8e-05,a09f8e752e00886f
+sample_551,551,ACCEPTED,yes (45 values),-6.0166,<=50K,True,1.7e-04,5d9654ba047a12c9
+sample_5771,5771,ACCEPTED,yes (45 values),+0.1820,>50K,True,2.8e-04,877b282ebd6d62e3
+sample_6237,6237,ACCEPTED,yes (45 values),-3.7349,<=50K,True,9.9e-05,11211483e407f7ed
+sample_6825,6825,ACCEPTED,yes (45 values),-0.2064,<=50K,True,1.5e-04,29bec3f884532ae9
+sample_7209,7209,ACCEPTED,yes (45 values),-5.1346,<=50K,True,2.3e-04,39c59189f95d0150
+sample_9792,9792,ACCEPTED,yes (45 values),+2.6509,>50K,True,2.1e-04,08c225b92c0b9f02
+single_0,0,ACCEPTED,yes (45 values),-5.9846,<=50K,True,5.4e-05,c704e3463e834220

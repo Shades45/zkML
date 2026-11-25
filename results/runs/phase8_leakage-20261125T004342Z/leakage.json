@@ -1,0 +1,963 @@
+{
+  "run_id": "phase8_leakage-20261125T004342Z",
+  "ezkl_version": "23.0.5",
+  "srs_mode": "download",
+  "model": "models/saved/logreg.onnx",
+  "errors": {},
+  "t1": {
+    "row": 0,
+    "circuits": {
+      "private_input": {
+        "repeats": 3,
+        "distinct_proofs": 3,
+        "all_verified": true,
+        "public_values_identical": true,
+        "proof_bytes": 3072
+      },
+      "hashed_input": {
+        "repeats": 3,
+        "distinct_proofs": 3,
+        "all_verified": true,
+        "public_values_identical": true,
+        "proof_bytes": 3840
+      }
+    }
+  },
+  "t2": {
+    "row": 0,
+    "inputs": {
+      "circuit": "private_input",
+      "verified": true,
+      "encoding_matches_witness": true,
+      "searches": {
+        "private_input": {
+          "files": [
+            "private_input/proof_t2.json",
+            "private_input/settings.json",
+            "private_input/vk.key"
+          ],
+          "values_searched": 10,
+          "zeros_skipped": 35,
+          "flagged": 0,
+          "found_any_form": 0,
+          "values": [
+            {
+              "value": -0.9959716796875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -1.193603515625,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.1463623046875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.2178955078125,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.0322265625,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 1.0,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 1.0,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 1.0,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 1.0,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 1.0,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            }
+          ]
+        }
+      }
+    },
+    "positive_control": {
+      "circuit": "baseline_public",
+      "values_searched": 10,
+      "found": 10,
+      "detector_works": true
+    },
+    "weights": {
+      "circuit": "private_weights",
+      "param_scale": 13,
+      "hashed_weights_param_scale": 13,
+      "parameters": 46,
+      "quantization_cross_check": true,
+      "searches": {
+        "private_weights": {
+          "files": [
+            "private_weights/proof_t2.json",
+            "private_weights/settings.json",
+            "private_weights/vk.key"
+          ],
+          "values_searched": 46,
+          "zeros_skipped": 0,
+          "flagged": 0,
+          "found_any_form": 0,
+          "values": [
+            {
+              "value": 0.34375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.751220703125,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 2.3885498046875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.265380859375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.347412109375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.1788330078125,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.5802001953125,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -1.273681640625,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.348876953125,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.1279296875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.815185546875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.64501953125,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.6563720703125,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -2.5631103515625,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.6136474609375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 1.2628173828125,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.859375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.6378173828125,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.9891357421875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.7041015625,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.686279296875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.3880615234375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -1.2596435546875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.181884765625,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.445068359375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -1.251220703125,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -1.0150146484375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.58544921875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -1.183349609375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -2.9761962890625,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.2506103515625,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.3150634765625,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.004638671875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.3255615234375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.377197265625,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.7073974609375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.3212890625,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.2572021484375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.685546875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -1.3812255859375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.571044921875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.865966796875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.7528076171875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.52099609375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.8760986328125,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.5013427734375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            }
+          ]
+        },
+        "baseline_public": {
+          "files": [
+            "baseline_public/settings.json",
+            "baseline_public/vk.key"
+          ],
+          "values_searched": 46,
+          "zeros_skipped": 0,
+          "flagged": 0,
+          "found_any_form": 0,
+          "values": [
+            {
+              "value": 0.34375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.751220703125,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 2.3885498046875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.265380859375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.347412109375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.1788330078125,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.5802001953125,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -1.273681640625,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.348876953125,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.1279296875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.815185546875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.64501953125,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.6563720703125,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -2.5631103515625,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.6136474609375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 1.2628173828125,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.859375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.6378173828125,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.9891357421875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.7041015625,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.686279296875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.3880615234375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -1.2596435546875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.181884765625,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.445068359375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -1.251220703125,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -1.0150146484375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.58544921875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -1.183349609375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -2.9761962890625,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.2506103515625,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.3150634765625,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.004638671875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.3255615234375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.377197265625,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.7073974609375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.3212890625,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.2572021484375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.685546875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -1.3812255859375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.571044921875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": 0.865966796875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.7528076171875,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.52099609375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.8760986328125,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            },
+            {
+              "value": -0.5013427734375,
+              "classification": "not found",
+              "found_in": [],
+              "control_found_in": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  "t3": {
+    "scale": 13,
+    "dictionary_split": "test",
+    "dictionary_rows": 16281,
+    "distinct_dictionary_hashes": 14528,
+    "ms_per_hash": 4.861,
+    "targets": [
+      {
+        "row": 0,
+        "verified": true,
+        "public_hash_equals_witness_hash": true,
+        "attacker_hash_reproduces_public_hash": true,
+        "a_dictionary": {
+          "matches": [
+            0
+          ],
+          "n_matches": 1,
+          "recovered": true
+        },
+        "b_one_unknown": {
+          "age": {
+            "true_value": 25,
+            "true_in_range": true,
+            "guesses": 74,
+            "hits": [
+              25
+            ],
+            "recovered": true,
+            "seconds": 0.358
+          },
+          "hours-per-week": {
+            "true_value": 40,
+            "true_in_range": true,
+            "guesses": 99,
+            "hits": [
+              40
+            ],
+            "recovered": true,
+            "seconds": 0.477
+          },
+          "education-num": {
+            "true_value": 7,
+            "true_in_range": true,
+            "guesses": 16,
+            "hits": [
+              7
+            ],
+            "recovered": true,
+            "seconds": 0.077
+          }
+        }
+      },
+      {
+        "row": 1,
+        "verified": true,
+        "public_hash_equals_witness_hash": true,
+        "attacker_hash_reproduces_public_hash": true,
+        "a_dictionary": {
+          "matches": [
+            1
+          ],
+          "n_matches": 1,
+          "recovered": true
+        },
+        "b_one_unknown": {
+          "age": {
+            "true_value": 38,
+            "true_in_range": true,
+            "guesses": 74,
+            "hits": [
+              38
+            ],
+            "recovered": true,
+            "seconds": 0.356
+          },
+          "hours-per-week": {
+            "true_value": 50,
+            "true_in_range": true,
+            "guesses": 99,
+            "hits": [
+              50
+            ],
+            "recovered": true,
+            "seconds": 0.473
+          },
+          "education-num": {
+            "true_value": 9,
+            "true_in_range": true,
+            "guesses": 16,
+            "hits": [
+              9
+            ],
+            "recovered": true,
+            "seconds": 0.076
+          }
+        }
+      },
+      {
+        "row": 2,
+        "verified": true,
+        "public_hash_equals_witness_hash": true,
+        "attacker_hash_reproduces_public_hash": true,
+        "a_dictionary": {
+          "matches": [
+            2
+          ],
+          "n_matches": 1,
+          "recovered": true
+        },
+        "b_one_unknown": {
+          "age": {
+            "true_value": 28,
+            "true_in_range": true,
+            "guesses": 74,
+            "hits": [
+              28
+            ],
+            "recovered": true,
+            "seconds": 0.368
+          },
+          "hours-per-week": {
+            "true_value": 40,
+            "true_in_range": true,
+            "guesses": 99,
+            "hits": [
+              40
+            ],
+            "recovered": true,
+            "seconds": 0.482
+          },
+          "education-num": {
+            "true_value": 12,
+            "true_in_range": true,
+            "guesses": 16,
+            "hits": [
+              12
+            ],
+            "recovered": true,
+            "seconds": 0.076
+          }
+        }
+      },
+      {
+        "row": 3,
+        "verified": true,
+        "public_hash_equals_witness_hash": true,
+        "attacker_hash_reproduces_public_hash": true,
+        "a_dictionary": {
+          "matches": [
+            3
+          ],
+          "n_matches": 1,
+          "recovered": true
+        },
+        "b_one_unknown": {
+          "age": {
+            "true_value": 44,
+            "true_in_range": true,
+            "guesses": 74,
+            "hits": [
+              44
+            ],
+            "recovered": true,
+            "seconds": 0.361
+          },
+          "hours-per-week": {
+            "true_value": 40,
+            "true_in_range": true,
+            "guesses": 99,
+            "hits": [
+              40
+            ],
+            "recovered": true,
+            "seconds": 0.483
+          },
+          "education-num": {
+            "true_value": 10,
+            "true_in_range": true,
+            "guesses": 16,
+            "hits": [
+              10
+            ],
+            "recovered": true,
+            "seconds": 0.077
+          }
+        }
+      },
+      {
+        "row": 4,
+        "verified": true,
+        "public_hash_equals_witness_hash": true,
+        "attacker_hash_reproduces_public_hash": true,
+        "a_dictionary": {
+          "matches": [
+            4,
+            612,
+            10431,
+            12867
+          ],
+          "n_matches": 4,
+          "recovered": true
+        },
+        "b_one_unknown": {
+          "age": {
+            "true_value": 18,
+            "true_in_range": true,
+            "guesses": 74,
+            "hits": [
+              18
+            ],
+            "recovered": true,
+            "seconds": 0.356
+          },
+          "hours-per-week": {
+            "true_value": 30,
+            "true_in_range": true,
+            "guesses": 99,
+            "hits": [
+              30
+            ],
+            "recovered": true,
+            "seconds": 0.474
+          },
+          "education-num": {
+            "true_value": 10,
+            "true_in_range": true,
+            "guesses": 16,
+            "hits": [
+              10
+            ],
+            "recovered": true,
+            "seconds": 0.077
+          }
+        }
+      }
+    ],
+    "attacker_model_valid": true
+  },
+  "t4": {
+    "circuit": "baseline_public",
+    "output_scale": 13,
+    "logit_output": {
+      "rows": 16281,
+      "distinct_values": 13237,
+      "rows_unique": 11116,
+      "fraction_rows_unique": 0.6827590442847491,
+      "median_set_size": 1.0,
+      "max_set_size": 17,
+      "fraction_rows_set_size_le_5": 0.9778269148086727
+    },
+    "if_only_the_class_were_public": {
+      "rows": 16281,
+      "distinct_values": 2,
+      "rows_unique": 0,
+      "fraction_rows_unique": 0.0,
+      "median_set_size": 13101.0,
+      "max_set_size": 13101,
+      "fraction_rows_set_size_le_5": 0.0
+    }
+  },
+  "serious_findings": [],
+  "inconclusive": []
+}
