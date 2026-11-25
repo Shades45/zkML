@@ -47,6 +47,7 @@ STEPS: dict[str, tuple[str, list[str], str, str, str]] = {
     "cnn-summary": ("ezkl", ["experiments/phase6_cnn_scaling.py", "--summary-only"], "Phase 6: rebuild cnn_summary.md from all recorded sizes (runs nothing)", "seconds", "cnn-scaling results"),
     "leakage": ("ezkl", ["experiments/phase8_leakage.py"], "Phase 8: leak tests (proof randomness, private values in verifier files, hash guessing, output linkage)", "5-10 min", "network (SRS), Adult data + logreg"),
     "cnn-k16": ("ezkl", ["experiments/phase6_cnn_scaling.py", "--config", "configs/phase6_cnn_27g.yaml", "--sizes", "16"], "Phase 6: CNN k=16 with a 27 GiB memory cap (needs ~23.2 GiB)", "10-20 min", "about 26 GiB free RAM, AC power, close other programs"),
+    "reverify": ("ezkl", ["analysis/reverify_proofs.py"], "Phase 2: re-verify every saved proof independently and show each proof's test row and output", "1 min", "Phase 2 proof files on this machine"),
     "guard-selftest": ("ezkl", ["experiments/guard.py", "--selftest"], "Check that the memory guard really enforces its limit", "20 s", "desktop session (systemd --user)"),
 }
 
@@ -55,6 +56,7 @@ STEPS: dict[str, tuple[str, list[str], str, str, str]] = {
 CHECK_PLAN = [
     ("unit tests", "tests", None, [], 1),
     ("guard-selftest", "step", "guard-selftest", [], 1),
+    ("reverify", "step", "reverify", [], 1),
     ("security", "step", "security", [], 3),
     ("leakage", "step", "leakage", [], 8),
     ("cnn-summary", "step", "cnn-summary", [], 1),
@@ -67,6 +69,7 @@ FULL_PLAN = [
     ("adult-train", "step", "adult-train", [], 1),
     ("adult-export", "step", "adult-export", [], 1),
     ("baseline", "step", "baseline", [], 5),
+    ("reverify", "step", "reverify", ["--latest"], 1),
     ("visibility", "step", "visibility", [], 15),
     ("security", "step", "security", [], 3),
     ("sweep", "step", "sweep", ["--force"], 60),

@@ -1,0 +1,10 @@
+Measure,Value
+Proofs made / valid,21 / 21
+Scale,"input 13, weights 13"
+"Prove time (s), median [min - max]",0.84  [0.81 - 0.88]
+"Verify time (ms), median [min - max]",18.1  [16.1 - 20.4]
+"Proof size (KB), median",23.8
+"Peak memory (MiB), median",283
+"Largest logit error vs FP32 (16,281 test rows)",5.25e-04
+Mean logit error vs FP32,1.21e-04
+Same decision as FP32,100.00% of test rows

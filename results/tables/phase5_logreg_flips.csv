@@ -1,0 +1,7 @@
+Scale,Flips,Positive → negative,Negative → positive,Broken (right → wrong),Fixed (wrong → right),Net accuracy change (pp),Rows that could flip (band)
+7,13,13,0,9,4,-0.031,123
+9,0,0,0,0,0,+0.000,21
+11,0,0,0,0,0,+0.000,4
+13,0,0,0,0,0,+0.000,0
+15,0,0,0,0,0,+0.000,0
+17,0,0,0,0,0,+0.000,0

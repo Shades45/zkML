@@ -1,0 +1,15 @@
+{
+  "_note": "Run ids the thesis cites (AC re-run of 2026-11-06; Phases 4 and 8 measure no time). analysis/results_tables.py warns when a results file comes from another run.",
+  "phase2": "phase2_ezkl-20261106T115910Z",
+  "phase3": "phase3_visibility-20261106T120321Z",
+  "phase4": "phase4_security-20261030T034429Z",
+  "phase5": "phase5_scale_sweep-20261106T120748Z",
+  "phase6": {
+    "1": "phase6_cnn_scaling-20261106T131353Z",
+    "2": "phase6_cnn_scaling-20261106T131353Z",
+    "4": "phase6_cnn_scaling-20261106T131353Z",
+    "8": "phase6_cnn_scaling-20261106T131353Z",
+    "16": "phase6_cnn_scaling-20261106T132343Z"
+  },
+  "phase8": "phase8_leakage-20261105T024418Z"
+}

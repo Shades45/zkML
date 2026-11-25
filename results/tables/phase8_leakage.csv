@@ -1,0 +1,13 @@
+Test,What was tried,Result
+T1 proof randomness,same input proved 3x (private input),3/3 proofs differ; all verified: yes
+T1 proof randomness,same input proved 3x (hashed input),3/3 proofs differ; all verified: yes
+T2 private values in verifier files,inputs searched in private input files,0 of 10 found; 0 flagged
+T2 private values in verifier files,weights searched in private weights files,0 of 46 found; 0 flagged
+T2 private values in verifier files,weights searched in baseline public files,0 of 46 found; 0 flagged
+T2 positive control,same inputs searched where they ARE public,10 of 10 found
+T3 guessing a hashed input,"dictionary of 16,281 test rows",recovered 5/5; 4.8 ms per guess
+T3 guessing a hashed input,one unknown feature: age (74 guesses),recovered 5/5
+T3 guessing a hashed input,one unknown feature: hours-per-week (99 guesses),recovered 5/5
+T3 guessing a hashed input,one unknown feature: education-num (16 guesses),recovered 5/5
+T4 output linkage,public logit,68.3% of rows unique; median group size 1
+T4 output linkage,class only (reference),"2 groups; median group size 13,101"
