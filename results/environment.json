@@ -1,8 +1,8 @@
 {
-  "timestamp_utc": "2026-11-25T00:48:44+00:00",
-  "note": "demo-20261125T004844Z",
+  "timestamp_utc": "2026-11-30T01:44:39+00:00",
+  "note": "phase6_cnn_scaling-20261130T014439Z",
   "os": {
-    "kernel": "7.0.0-43-generic",
+    "kernel": "7.0.0-44-generic",
     "machine": "x86_64",
     "pretty_name": "Ubuntu 26.04.1 LTS",
     "version_id": "26.04"
@@ -10,14 +10,14 @@
   "cpu": {
     "model": "Intel(R) Core(TM) i7-14650HX",
     "threads": 24,
-    "mean_cur_mhz": 2572.3,
-    "package_temp_c": 61.0
+    "mean_cur_mhz": 989.8,
+    "package_temp_c": 54.0
   },
   "memory": {
     "MemTotal_mb": 31204,
-    "MemAvailable_mb": 16624,
+    "MemAvailable_mb": 25089,
     "SwapTotal_mb": 8192,
-    "SwapFree_mb": 8191
+    "SwapFree_mb": 8192
   },
   "gpu": {
     "query": "NVIDIA GeForce RTX 5070 Laptop GPU, 595.99.02, 8151 MiB",
@@ -64,7 +64,7 @@
   },
   "frameworks": {},
   "git": {
-    "commit": "c6903b72932eddd7f868b8cf60881275834af49c",
+    "commit": "712803a4caab04e59292dadd60ece740e26416de",
     "dirty": true
   }
 }
