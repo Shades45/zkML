@@ -1,5 +1,5 @@
 {
-  "run_id": "phase8_leakage-20261125T004342Z",
+  "run_id": "phase8_leakage-20261125T181730Z",
   "ezkl_version": "23.0.5",
   "srs_mode": "download",
   "model": "models/saved/logreg.onnx",
@@ -703,7 +703,7 @@
     "dictionary_split": "test",
     "dictionary_rows": 16281,
     "distinct_dictionary_hashes": 14528,
-    "ms_per_hash": 4.861,
+    "ms_per_hash": 4.801,
     "targets": [
       {
         "row": 0,
@@ -736,7 +736,7 @@
               40
             ],
             "recovered": true,
-            "seconds": 0.477
+            "seconds": 0.479
           },
           "education-num": {
             "true_value": 7,
@@ -771,7 +771,7 @@
               38
             ],
             "recovered": true,
-            "seconds": 0.356
+            "seconds": 0.357
           },
           "hours-per-week": {
             "true_value": 50,
@@ -781,7 +781,7 @@
               50
             ],
             "recovered": true,
-            "seconds": 0.473
+            "seconds": 0.474
           },
           "education-num": {
             "true_value": 9,
@@ -791,7 +791,7 @@
               9
             ],
             "recovered": true,
-            "seconds": 0.076
+            "seconds": 0.077
           }
         }
       },
@@ -816,7 +816,7 @@
               28
             ],
             "recovered": true,
-            "seconds": 0.368
+            "seconds": 0.358
           },
           "hours-per-week": {
             "true_value": 40,
@@ -826,7 +826,7 @@
               40
             ],
             "recovered": true,
-            "seconds": 0.482
+            "seconds": 0.475
           },
           "education-num": {
             "true_value": 12,
@@ -836,7 +836,7 @@
               12
             ],
             "recovered": true,
-            "seconds": 0.076
+            "seconds": 0.077
           }
         }
       },
@@ -861,7 +861,7 @@
               44
             ],
             "recovered": true,
-            "seconds": 0.361
+            "seconds": 0.362
           },
           "hours-per-week": {
             "true_value": 40,
@@ -871,7 +871,7 @@
               40
             ],
             "recovered": true,
-            "seconds": 0.483
+            "seconds": 0.477
           },
           "education-num": {
             "true_value": 10,
@@ -881,7 +881,7 @@
               10
             ],
             "recovered": true,
-            "seconds": 0.077
+            "seconds": 0.076
           }
         }
       },
@@ -919,7 +919,7 @@
               30
             ],
             "recovered": true,
-            "seconds": 0.474
+            "seconds": 0.476
           },
           "education-num": {
             "true_value": 10,
@@ -929,7 +929,7 @@
               10
             ],
             "recovered": true,
-            "seconds": 0.077
+            "seconds": 0.083
           }
         }
       }

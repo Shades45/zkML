@@ -1,4 +1,4 @@
-# Phase 8: leakage tests (phase8_leakage-20261125T004342Z, ezkl 23.0.5)
+# Phase 8: leakage tests (phase8_leakage-20261125T181730Z, ezkl 23.0.5)
 
 SRS mode: download. Model: models/saved/logreg.onnx. These tests can find leaks; they cannot prove zero-knowledge.
 
@@ -17,15 +17,15 @@ SRS mode: download. Model: models/saved/logreg.onnx. These tests can find leaks;
 
 Inputs: encoding check against the witness: True. Weights: quantization cross-check against EZKL's weight hash: True. Positive control (same input values searched where they are public, baseline_public proof): 10/10 found.
 
-| what    | searched in                                           | values searched (zeros skipped) | found in any form | flagged |
-| ------- | ----------------------------------------------------- | ------------------------------- | ----------------- | ------- |
-| inputs  | private_input: proof_t2.json, settings.json, vk.key   | 10 (35)                         | 0                 | 0       |
-| weights | private_weights: proof_t2.json, settings.json, vk.key | 46 (0)                          | 0                 | 0       |
-| weights | baseline_public: settings.json, vk.key                | 46 (0)                          | 0                 | 0       |
+| what | searched in | values searched (zeros skipped) | found in any form | flagged |
+|---|---|---|---|---|
+| inputs | private_input: proof_t2.json, settings.json, vk.key | 10 (35) | 0 | 0 |
+| weights | private_weights: proof_t2.json, settings.json, vk.key | 46 (0) | 0 | 0 |
+| weights | baseline_public: settings.json, vk.key | 46 (0) | 0 | 0 |
 
 ## T3 guessing a hashed input (attacker uses only settings.json and ezkl.poseidon_hash)
 
-Attacker model check (recomputed hash equals the proof's public hash): True. 4.861 ms per guess.
+Attacker model check (recomputed hash equals the proof's public hash): True. 4.801 ms per guess.
 
 - (a) dictionary of 16281 'test' rows (14528 distinct hashes): input recovered for **5/5** target rows.
 - (b) one unknown feature `age` (74 guesses each): recovered for **5/5** (true value in guessed range for 5)
