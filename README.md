@@ -23,6 +23,7 @@ All cryptography comes from EZKL. Nothing in this repository implements a proof 
 - [uv](https://github.com/astral-sh/uv) and Python 3.12.
 - Network access for the first run (datasets and the EZKL SRS files are downloaded, then cached).
 - Mains (AC) power for timing runs: runs on battery are marked invalid.
+- Windows and macOS are not supported: the memory guard and the system sampling depend on Linux and systemd. Other Linux distributions with a systemd --user session should work but were not tested. Running under WSL was not tested.
 
 The thesis results were produced on one laptop (Intel Core i7-14650HX, 32 GB RAM, CPU only). Exact versions are in `results/environment.json` and in the lock files under `env/`.
 
